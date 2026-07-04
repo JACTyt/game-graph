@@ -1,0 +1,10 @@
+{
+  "type": "Game",
+  "nodes": [
+    {"id": "game:doom", "label": "DOOM", "properties": {"release_year": 1993}},
+    {"id": "game:quake", "label": "Quake", "properties": {"release_year": 1996}},
+    {"id": "game:half-life", "label": "Half-Life", "properties": {"release_year": 1998}},
+    {"id": "game:counter-strike", "label": "Counter-Strike", "properties": {"release_year": 2000}},
+    {"id": "game:valorant", "label": "Valorant", "properties": {"release_year": 2020}}
+  ]
+}

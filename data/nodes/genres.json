@@ -1,0 +1,6 @@
+{
+  "type": "Genre",
+  "nodes": [
+    {"id": "genre:fps", "label": "First-Person Shooter", "properties": {}}
+  ]
+}

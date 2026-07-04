@@ -1,0 +1,8 @@
+{
+  "type": "Studio",
+  "nodes": [
+    {"id": "studio:id-software", "label": "id Software", "properties": {"country": "USA"}},
+    {"id": "studio:valve", "label": "Valve", "properties": {"country": "USA"}},
+    {"id": "studio:riot-games", "label": "Riot Games", "properties": {"country": "USA"}}
+  ]
+}

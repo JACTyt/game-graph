@@ -1,0 +1,7 @@
+{
+  "type": "Engine",
+  "nodes": [
+    {"id": "engine:idtech1", "label": "id Tech 1", "properties": {}},
+    {"id": "engine:goldsrc", "label": "GoldSrc", "properties": {}}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "edges": [
+    {"type": "DEVELOPED_BY", "source": "game:doom", "target": "studio:id-software"},
+    {"type": "DEVELOPED_BY", "source": "game:quake", "target": "studio:id-software"},
+    {"type": "DEVELOPED_BY", "source": "game:half-life", "target": "studio:valve"},
+    {"type": "DEVELOPED_BY", "source": "game:counter-strike", "target": "studio:valve"},
+    {"type": "DEVELOPED_BY", "source": "game:valorant", "target": "studio:riot-games"},
+    {"type": "USES_ENGINE", "source": "game:doom", "target": "engine:idtech1"},
+    {"type": "USES_ENGINE", "source": "game:half-life", "target": "engine:goldsrc"},
+    {"type": "INSPIRED_BY", "source": "game:quake", "target": "game:doom"},
+    {"type": "INSPIRED_BY", "source": "game:half-life", "target": "game:quake"},
+    {"type": "INSPIRED_BY", "source": "game:counter-strike", "target": "game:half-life"},
+    {"type": "INSPIRED_BY", "source": "game:valorant", "target": "game:counter-strike"},
+    {"type": "HAS_GENRE", "source": "game:doom", "target": "genre:fps"},
+    {"type": "HAS_GENRE", "source": "game:half-life", "target": "genre:fps"},
+    {"type": "HAS_GENRE", "source": "game:counter-strike", "target": "genre:fps"},
+    {"type": "HAS_GENRE", "source": "game:valorant", "target": "genre:fps"}
+  ]
+}
