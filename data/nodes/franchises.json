@@ -1,0 +1,194 @@
+{
+  "type": "Franchise",
+  "nodes": [
+    {
+      "id": "franchise:doom",
+      "label": "DOOM",
+      "properties": {
+        "description": "The seminal demons-and-shotguns FPS franchise that started in 1993."
+      }
+    },
+    {
+      "id": "franchise:quake",
+      "label": "Quake",
+      "properties": {
+        "description": "id Software's fully-3D shooter franchise and esports pioneer."
+      }
+    },
+    {
+      "id": "franchise:half-life",
+      "label": "Half-Life",
+      "properties": {
+        "description": "Valve's landmark narrative FPS franchise."
+      }
+    },
+    {
+      "id": "franchise:counter-strike",
+      "label": "Counter-Strike",
+      "properties": {
+        "description": "The defining competitive tactical FPS franchise, born as a Half-Life mod."
+      }
+    },
+    {
+      "id": "franchise:portal",
+      "label": "Portal",
+      "properties": {
+        "description": "Valve's first-person puzzle franchise built on portal physics."
+      }
+    },
+    {
+      "id": "franchise:the-witcher",
+      "label": "The Witcher",
+      "properties": {
+        "description": "CD Projekt Red's fantasy RPG franchise adapted from Andrzej Sapkowski's novels."
+      }
+    },
+    {
+      "id": "franchise:cyberpunk",
+      "label": "Cyberpunk",
+      "properties": {
+        "description": "CD Projekt Red's dystopian open-world franchise."
+      }
+    },
+    {
+      "id": "franchise:the-elder-scrolls",
+      "label": "The Elder Scrolls",
+      "properties": {
+        "description": "Bethesda's flagship high-fantasy open-world RPG franchise."
+      }
+    },
+    {
+      "id": "franchise:fallout",
+      "label": "Fallout",
+      "properties": {
+        "description": "Post-apocalyptic RPG franchise now developed by Bethesda."
+      }
+    },
+    {
+      "id": "franchise:gta",
+      "label": "Grand Theft Auto",
+      "properties": {
+        "description": "Rockstar's satirical open-world crime franchise."
+      }
+    },
+    {
+      "id": "franchise:red-dead",
+      "label": "Red Dead",
+      "properties": {
+        "description": "Rockstar's open-world Western franchise."
+      }
+    },
+    {
+      "id": "franchise:the-last-of-us",
+      "label": "The Last of Us",
+      "properties": {
+        "description": "Naughty Dog's post-apocalyptic survival drama franchise."
+      }
+    },
+    {
+      "id": "franchise:uncharted",
+      "label": "Uncharted",
+      "properties": {
+        "description": "Naughty Dog's cinematic action-adventure franchise."
+      }
+    },
+    {
+      "id": "franchise:dark-souls",
+      "label": "Dark Souls",
+      "properties": {
+        "description": "FromSoftware's franchise that codified the Soulslike genre."
+      }
+    },
+    {
+      "id": "franchise:god-of-war",
+      "label": "God of War",
+      "properties": {
+        "description": "Santa Monica Studio's mythology-driven action franchise."
+      }
+    },
+    {
+      "id": "franchise:horizon",
+      "label": "Horizon",
+      "properties": {
+        "description": "Guerrilla Games' post-apocalyptic franchise of machines and tribes."
+      }
+    },
+    {
+      "id": "franchise:assassins-creed",
+      "label": "Assassin's Creed",
+      "properties": {
+        "description": "Ubisoft's historical open-world stealth-action franchise."
+      }
+    },
+    {
+      "id": "franchise:halo",
+      "label": "Halo",
+      "properties": {
+        "description": "Bungie's military sci-fi shooter franchise that defined console FPS."
+      }
+    },
+    {
+      "id": "franchise:battlefield",
+      "label": "Battlefield",
+      "properties": {
+        "description": "DICE's large-scale military shooter franchise."
+      }
+    },
+    {
+      "id": "franchise:apex-legends",
+      "label": "Apex Legends",
+      "properties": {
+        "description": "Respawn's hero-based battle royale franchise."
+      }
+    },
+    {
+      "id": "franchise:resident-evil",
+      "label": "Resident Evil",
+      "properties": {
+        "description": "Capcom's genre-defining survival horror franchise."
+      }
+    },
+    {
+      "id": "franchise:crysis",
+      "label": "Crysis",
+      "properties": {
+        "description": "Crytek's technically demanding sci-fi shooter franchise."
+      }
+    },
+    {
+      "id": "franchise:minecraft",
+      "label": "Minecraft",
+      "properties": {
+        "description": "Mojang's sandbox franchise and cultural phenomenon."
+      }
+    },
+    {
+      "id": "franchise:league-of-legends",
+      "label": "League of Legends",
+      "properties": {
+        "description": "Riot's dominant MOBA franchise and esport."
+      }
+    },
+    {
+      "id": "franchise:valorant",
+      "label": "Valorant",
+      "properties": {
+        "description": "Riot's tactical hero-shooter franchise."
+      }
+    },
+    {
+      "id": "franchise:spider-man",
+      "label": "Marvel's Spider-Man",
+      "properties": {
+        "description": "Insomniac's superhero action-adventure franchise."
+      }
+    },
+    {
+      "id": "franchise:control",
+      "label": "Control / Remedy Connected",
+      "properties": {
+        "description": "Remedy's supernatural action franchise set in a shared universe."
+      }
+    }
+  ]
+}

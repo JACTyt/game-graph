@@ -1,19 +1,1179 @@
 {
   "edges": [
-    {"type": "DEVELOPED_BY", "source": "game:doom", "target": "studio:id-software"},
-    {"type": "DEVELOPED_BY", "source": "game:quake", "target": "studio:id-software"},
-    {"type": "DEVELOPED_BY", "source": "game:half-life", "target": "studio:valve"},
-    {"type": "DEVELOPED_BY", "source": "game:counter-strike", "target": "studio:valve"},
-    {"type": "DEVELOPED_BY", "source": "game:valorant", "target": "studio:riot-games"},
-    {"type": "USES_ENGINE", "source": "game:doom", "target": "engine:idtech1"},
-    {"type": "USES_ENGINE", "source": "game:half-life", "target": "engine:goldsrc"},
-    {"type": "INSPIRED_BY", "source": "game:quake", "target": "game:doom"},
-    {"type": "INSPIRED_BY", "source": "game:half-life", "target": "game:quake"},
-    {"type": "INSPIRED_BY", "source": "game:counter-strike", "target": "game:half-life"},
-    {"type": "INSPIRED_BY", "source": "game:valorant", "target": "game:counter-strike"},
-    {"type": "HAS_GENRE", "source": "game:doom", "target": "genre:fps"},
-    {"type": "HAS_GENRE", "source": "game:half-life", "target": "genre:fps"},
-    {"type": "HAS_GENRE", "source": "game:counter-strike", "target": "genre:fps"},
-    {"type": "HAS_GENRE", "source": "game:valorant", "target": "genre:fps"}
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:doom",
+      "target": "studio:id-software"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:doom-eternal",
+      "target": "studio:id-software"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:quake",
+      "target": "studio:id-software"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:quake-3",
+      "target": "studio:id-software"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:half-life",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:half-life-2",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:portal",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:portal-2",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:team-fortress-2",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:counter-strike",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:cs-go",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:dota-2",
+      "target": "studio:valve"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:valorant",
+      "target": "studio:riot-games"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:league-of-legends",
+      "target": "studio:riot-games"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:the-witcher-3",
+      "target": "studio:cd-projekt-red"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:cyberpunk-2077",
+      "target": "studio:cd-projekt-red"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:skyrim",
+      "target": "studio:bethesda-game-studios"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:fallout-4",
+      "target": "studio:bethesda-game-studios"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:starfield",
+      "target": "studio:bethesda-game-studios"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:gta-4",
+      "target": "studio:rockstar-games"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:gta-5",
+      "target": "studio:rockstar-games"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:red-dead-2",
+      "target": "studio:rockstar-games"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:the-last-of-us",
+      "target": "studio:naughty-dog"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:the-last-of-us-2",
+      "target": "studio:naughty-dog"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:uncharted-4",
+      "target": "studio:naughty-dog"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:dark-souls",
+      "target": "studio:fromsoftware"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:bloodborne",
+      "target": "studio:fromsoftware"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:sekiro",
+      "target": "studio:fromsoftware"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:elden-ring",
+      "target": "studio:fromsoftware"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:god-of-war",
+      "target": "studio:santa-monica"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:god-of-war-ragnarok",
+      "target": "studio:santa-monica"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:horizon-zero-dawn",
+      "target": "studio:guerrilla-games"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:spider-man",
+      "target": "studio:insomniac-games"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:assassins-creed-2",
+      "target": "studio:ubisoft-montreal"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:halo-ce",
+      "target": "studio:bungie"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:minecraft",
+      "target": "studio:mojang"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:apex-legends",
+      "target": "studio:respawn"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:titanfall-2",
+      "target": "studio:respawn"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:battlefield-3",
+      "target": "studio:dice"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:crysis",
+      "target": "studio:crytek"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:resident-evil-4",
+      "target": "studio:capcom"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:resident-evil-village",
+      "target": "studio:capcom"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:control",
+      "target": "studio:remedy"
+    },
+    {
+      "type": "DEVELOPED_BY",
+      "source": "game:alan-wake-2",
+      "target": "studio:remedy"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:doom",
+      "target": "publisher:bethesda-softworks"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:doom-eternal",
+      "target": "publisher:bethesda-softworks"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:skyrim",
+      "target": "publisher:bethesda-softworks"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:fallout-4",
+      "target": "publisher:bethesda-softworks"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:starfield",
+      "target": "publisher:xbox"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:the-witcher-3",
+      "target": "publisher:cd-projekt"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:cyberpunk-2077",
+      "target": "publisher:cd-projekt"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:gta-4",
+      "target": "publisher:take-two"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:gta-5",
+      "target": "publisher:take-two"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:red-dead-2",
+      "target": "publisher:take-two"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:the-last-of-us",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:the-last-of-us-2",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:uncharted-4",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:god-of-war",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:god-of-war-ragnarok",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:horizon-zero-dawn",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:spider-man",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:assassins-creed-2",
+      "target": "publisher:ubisoft"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:halo-ce",
+      "target": "publisher:xbox"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:apex-legends",
+      "target": "publisher:ea"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:titanfall-2",
+      "target": "publisher:ea"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:battlefield-3",
+      "target": "publisher:ea"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:crysis",
+      "target": "publisher:ea"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:resident-evil-4",
+      "target": "publisher:capcom"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:resident-evil-village",
+      "target": "publisher:capcom"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:valorant",
+      "target": "publisher:riot"
+    },
+    {
+      "type": "PUBLISHED_BY",
+      "source": "game:league-of-legends",
+      "target": "publisher:riot"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:doom",
+      "target": "engine:idtech1"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:quake",
+      "target": "engine:idtech1"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:quake-3",
+      "target": "engine:idtech3"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:half-life",
+      "target": "engine:goldsrc"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:counter-strike",
+      "target": "engine:goldsrc"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:half-life-2",
+      "target": "engine:source"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:portal",
+      "target": "engine:source"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:portal-2",
+      "target": "engine:source"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:team-fortress-2",
+      "target": "engine:source"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:cs-go",
+      "target": "engine:source"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:dota-2",
+      "target": "engine:source2"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:the-witcher-3",
+      "target": "engine:redengine"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:cyberpunk-2077",
+      "target": "engine:redengine"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:skyrim",
+      "target": "engine:creation"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:fallout-4",
+      "target": "engine:creation"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:starfield",
+      "target": "engine:creation"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:gta-5",
+      "target": "engine:rage"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:red-dead-2",
+      "target": "engine:rage"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:horizon-zero-dawn",
+      "target": "engine:decima"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:assassins-creed-2",
+      "target": "engine:anvil"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:battlefield-3",
+      "target": "engine:frostbite"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:crysis",
+      "target": "engine:cryengine"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:apex-legends",
+      "target": "engine:source"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:titanfall-2",
+      "target": "engine:source"
+    },
+    {
+      "type": "USES_ENGINE",
+      "source": "game:alan-wake-2",
+      "target": "engine:unreal5"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:doom",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:doom-eternal",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:quake",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:quake-3",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:half-life",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:half-life-2",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:counter-strike",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:cs-go",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:valorant",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:team-fortress-2",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:battlefield-3",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:crysis",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:halo-ce",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:titanfall-2",
+      "target": "genre:fps"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:apex-legends",
+      "target": "genre:battle-royale"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:dota-2",
+      "target": "genre:moba"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:league-of-legends",
+      "target": "genre:moba"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:portal",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:portal-2",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:the-witcher-3",
+      "target": "genre:action-rpg"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:cyberpunk-2077",
+      "target": "genre:action-rpg"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:the-witcher-3",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:cyberpunk-2077",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:skyrim",
+      "target": "genre:rpg"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:skyrim",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:fallout-4",
+      "target": "genre:rpg"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:starfield",
+      "target": "genre:rpg"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:gta-4",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:gta-5",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:red-dead-2",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:the-last-of-us",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:the-last-of-us-2",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:uncharted-4",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:god-of-war",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:god-of-war-ragnarok",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:horizon-zero-dawn",
+      "target": "genre:action-rpg"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:horizon-zero-dawn",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:spider-man",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:assassins-creed-2",
+      "target": "genre:action-adventure"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:assassins-creed-2",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:dark-souls",
+      "target": "genre:soulslike"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:bloodborne",
+      "target": "genre:soulslike"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:sekiro",
+      "target": "genre:soulslike"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:elden-ring",
+      "target": "genre:soulslike"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:elden-ring",
+      "target": "genre:open-world"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:minecraft",
+      "target": "genre:sandbox"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:resident-evil-4",
+      "target": "genre:survival-horror"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:resident-evil-village",
+      "target": "genre:survival-horror"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:alan-wake-2",
+      "target": "genre:survival-horror"
+    },
+    {
+      "type": "HAS_GENRE",
+      "source": "game:control",
+      "target": "genre:tps"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:doom-eternal",
+      "target": "game:doom"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:half-life-2",
+      "target": "game:half-life"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:portal-2",
+      "target": "game:portal"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:cs-go",
+      "target": "game:counter-strike"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:the-last-of-us-2",
+      "target": "game:the-last-of-us"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:gta-5",
+      "target": "game:gta-4"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:god-of-war-ragnarok",
+      "target": "game:god-of-war"
+    },
+    {
+      "type": "SEQUEL_TO",
+      "source": "game:resident-evil-village",
+      "target": "game:resident-evil-4"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:quake",
+      "target": "game:doom"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:half-life",
+      "target": "game:quake"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:counter-strike",
+      "target": "game:half-life"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:valorant",
+      "target": "game:counter-strike"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:apex-legends",
+      "target": "game:titanfall-2"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:bloodborne",
+      "target": "game:dark-souls"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:sekiro",
+      "target": "game:dark-souls"
+    },
+    {
+      "type": "INSPIRED_BY",
+      "source": "game:elden-ring",
+      "target": "game:dark-souls"
+    },
+    {
+      "type": "SIMILAR_TO",
+      "source": "game:cyberpunk-2077",
+      "target": "game:the-witcher-3"
+    },
+    {
+      "type": "SIMILAR_TO",
+      "source": "game:elden-ring",
+      "target": "game:bloodborne"
+    },
+    {
+      "type": "SIMILAR_TO",
+      "source": "game:horizon-zero-dawn",
+      "target": "game:the-witcher-3"
+    },
+    {
+      "type": "SIMILAR_TO",
+      "source": "game:god-of-war",
+      "target": "game:the-last-of-us"
+    },
+    {
+      "type": "SIMILAR_TO",
+      "source": "game:valorant",
+      "target": "game:cs-go"
+    },
+    {
+      "type": "SIMILAR_TO",
+      "source": "game:apex-legends",
+      "target": "game:valorant"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:john-carmack",
+      "target": "game:doom"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:john-carmack",
+      "target": "game:quake"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:john-romero",
+      "target": "game:doom"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:gabe-newell",
+      "target": "game:half-life"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:hidetaka-miyazaki",
+      "target": "game:dark-souls"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:hidetaka-miyazaki",
+      "target": "game:bloodborne"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:hidetaka-miyazaki",
+      "target": "game:elden-ring"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:todd-howard",
+      "target": "game:skyrim"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:todd-howard",
+      "target": "game:fallout-4"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:todd-howard",
+      "target": "game:starfield"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:sam-houser",
+      "target": "game:gta-5"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:sam-houser",
+      "target": "game:red-dead-2"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:neil-druckmann",
+      "target": "game:the-last-of-us"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:neil-druckmann",
+      "target": "game:the-last-of-us-2"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:cory-barlog",
+      "target": "game:god-of-war"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:markus-persson",
+      "target": "game:minecraft"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:sam-lake",
+      "target": "game:control"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:sam-lake",
+      "target": "game:alan-wake-2"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:jason-west",
+      "target": "game:titanfall-2"
+    },
+    {
+      "type": "WORKED_ON",
+      "source": "dev:cevat-yerli",
+      "target": "game:crysis"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:bethesda-game-studios",
+      "target": "publisher:xbox"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:id-software",
+      "target": "publisher:xbox"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:naughty-dog",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:santa-monica",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:guerrilla-games",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:insomniac-games",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:dice",
+      "target": "publisher:ea"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:respawn",
+      "target": "publisher:ea"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:rockstar-games",
+      "target": "publisher:take-two"
+    },
+    {
+      "type": "ACQUIRED_BY",
+      "source": "studio:bungie",
+      "target": "publisher:sony"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:doom",
+      "target": "franchise:doom"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:doom-eternal",
+      "target": "franchise:doom"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:quake",
+      "target": "franchise:quake"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:quake-3",
+      "target": "franchise:quake"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:half-life",
+      "target": "franchise:half-life"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:half-life-2",
+      "target": "franchise:half-life"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:portal",
+      "target": "franchise:portal"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:portal-2",
+      "target": "franchise:portal"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:counter-strike",
+      "target": "franchise:counter-strike"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:cs-go",
+      "target": "franchise:counter-strike"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:valorant",
+      "target": "franchise:valorant"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:league-of-legends",
+      "target": "franchise:league-of-legends"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:the-witcher-3",
+      "target": "franchise:the-witcher"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:cyberpunk-2077",
+      "target": "franchise:cyberpunk"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:skyrim",
+      "target": "franchise:the-elder-scrolls"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:fallout-4",
+      "target": "franchise:fallout"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:gta-4",
+      "target": "franchise:gta"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:gta-5",
+      "target": "franchise:gta"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:red-dead-2",
+      "target": "franchise:red-dead"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:the-last-of-us",
+      "target": "franchise:the-last-of-us"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:the-last-of-us-2",
+      "target": "franchise:the-last-of-us"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:uncharted-4",
+      "target": "franchise:uncharted"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:dark-souls",
+      "target": "franchise:dark-souls"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:god-of-war",
+      "target": "franchise:god-of-war"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:god-of-war-ragnarok",
+      "target": "franchise:god-of-war"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:horizon-zero-dawn",
+      "target": "franchise:horizon"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:spider-man",
+      "target": "franchise:spider-man"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:assassins-creed-2",
+      "target": "franchise:assassins-creed"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:halo-ce",
+      "target": "franchise:halo"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:battlefield-3",
+      "target": "franchise:battlefield"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:apex-legends",
+      "target": "franchise:apex-legends"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:resident-evil-4",
+      "target": "franchise:resident-evil"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:resident-evil-village",
+      "target": "franchise:resident-evil"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:crysis",
+      "target": "franchise:crysis"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:minecraft",
+      "target": "franchise:minecraft"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:control",
+      "target": "franchise:control"
+    },
+    {
+      "type": "IN_FRANCHISE",
+      "source": "game:alan-wake-2",
+      "target": "franchise:control"
+    }
   ]
 }

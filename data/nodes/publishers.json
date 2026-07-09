@@ -1,0 +1,93 @@
+{
+  "type": "Publisher",
+  "nodes": [
+    {
+      "id": "publisher:cd-projekt",
+      "label": "CD Projekt",
+      "properties": {
+        "description": "Polish holding company and publisher of The Witcher and Cyberpunk 2077.",
+        "country": "Poland"
+      }
+    },
+    {
+      "id": "publisher:bethesda-softworks",
+      "label": "Bethesda Softworks",
+      "properties": {
+        "description": "Publisher of Bethesda Game Studios titles and id Software games.",
+        "country": "USA"
+      }
+    },
+    {
+      "id": "publisher:take-two",
+      "label": "Take-Two Interactive",
+      "properties": {
+        "description": "Parent of Rockstar and 2K, publisher of GTA and Red Dead.",
+        "country": "USA"
+      }
+    },
+    {
+      "id": "publisher:sony",
+      "label": "Sony Interactive Entertainment",
+      "properties": {
+        "description": "PlayStation's first-party publisher across Naughty Dog, Santa Monica, and more.",
+        "country": "Japan"
+      }
+    },
+    {
+      "id": "publisher:xbox",
+      "label": "Xbox Game Studios",
+      "properties": {
+        "description": "Microsoft's gaming publisher, owner of Bethesda and many first-party studios.",
+        "country": "USA"
+      }
+    },
+    {
+      "id": "publisher:ea",
+      "label": "Electronic Arts",
+      "properties": {
+        "description": "One of the largest publishers, owner of DICE, Respawn, and BioWare.",
+        "country": "USA"
+      }
+    },
+    {
+      "id": "publisher:ubisoft",
+      "label": "Ubisoft",
+      "properties": {
+        "description": "French publisher of Assassin's Creed, Far Cry, and Rainbow Six.",
+        "country": "France"
+      }
+    },
+    {
+      "id": "publisher:activision",
+      "label": "Activision",
+      "properties": {
+        "description": "Publisher of Call of Duty and part of Activision Blizzard.",
+        "country": "USA"
+      }
+    },
+    {
+      "id": "publisher:nintendo",
+      "label": "Nintendo",
+      "properties": {
+        "description": "Japanese platform holder and publisher of its own first-party franchises.",
+        "country": "Japan"
+      }
+    },
+    {
+      "id": "publisher:capcom",
+      "label": "Capcom",
+      "properties": {
+        "description": "Japanese publisher of Resident Evil, Devil May Cry, and Street Fighter.",
+        "country": "Japan"
+      }
+    },
+    {
+      "id": "publisher:riot",
+      "label": "Riot Games",
+      "properties": {
+        "description": "Self-publisher of League of Legends and Valorant.",
+        "country": "USA"
+      }
+    }
+  ]
+}

@@ -9,8 +9,15 @@ def _edge_models(store: GraphStore, triples) -> list[GraphEdge]:
     ]
 
 
-def get_seed_graph(store: GraphStore, node_limit: int = 25) -> Graph:
-    ids = list(store.graph.nodes)[:node_limit]
+def get_seed_graph(store: GraphStore, node_limit: int = 30) -> Graph:
+    # Pick the most-connected nodes so the initial view is an edge-rich,
+    # representative overview rather than an arbitrary alphabetical slice.
+    order = {node_id: position for position, node_id in enumerate(store.graph.nodes)}
+    ranked = sorted(
+        store.graph.nodes,
+        key=lambda n: (-store.graph.degree(n), order[n]),
+    )
+    ids = ranked[:node_limit]
     idset = set(ids)
     nodes = [store.node(i) for i in ids]
     edges = _edge_models(

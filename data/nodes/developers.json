@@ -1,0 +1,117 @@
+{
+  "type": "Developer",
+  "nodes": [
+    {
+      "id": "dev:john-carmack",
+      "label": "John Carmack",
+      "properties": {
+        "description": "Legendary programmer and id Software co-founder who engineered DOOM and Quake.",
+        "role": "Programmer"
+      }
+    },
+    {
+      "id": "dev:john-romero",
+      "label": "John Romero",
+      "properties": {
+        "description": "id Software co-founder and designer of DOOM's iconic levels.",
+        "role": "Designer"
+      }
+    },
+    {
+      "id": "dev:gabe-newell",
+      "label": "Gabe Newell",
+      "properties": {
+        "description": "Co-founder of Valve and driving force behind Half-Life and Steam.",
+        "role": "Executive"
+      }
+    },
+    {
+      "id": "dev:hidetaka-miyazaki",
+      "label": "Hidetaka Miyazaki",
+      "properties": {
+        "description": "FromSoftware president and director of Dark Souls, Bloodborne, and Elden Ring.",
+        "role": "Director"
+      }
+    },
+    {
+      "id": "dev:todd-howard",
+      "label": "Todd Howard",
+      "properties": {
+        "description": "Bethesda Game Studios director of Skyrim, Fallout 4, and Starfield.",
+        "role": "Director"
+      }
+    },
+    {
+      "id": "dev:sam-houser",
+      "label": "Sam Houser",
+      "properties": {
+        "description": "Rockstar Games co-founder and producer of Grand Theft Auto.",
+        "role": "Producer"
+      }
+    },
+    {
+      "id": "dev:neil-druckmann",
+      "label": "Neil Druckmann",
+      "properties": {
+        "description": "Naughty Dog director and writer of The Last of Us.",
+        "role": "Director"
+      }
+    },
+    {
+      "id": "dev:tim-sweeney",
+      "label": "Tim Sweeney",
+      "properties": {
+        "description": "Epic Games founder and lead architect of Unreal Engine.",
+        "role": "Programmer"
+      }
+    },
+    {
+      "id": "dev:cory-barlog",
+      "label": "Cory Barlog",
+      "properties": {
+        "description": "Santa Monica Studio director who reimagined God of War in 2018.",
+        "role": "Director"
+      }
+    },
+    {
+      "id": "dev:markus-persson",
+      "label": "Markus Persson",
+      "properties": {
+        "description": "Creator of Minecraft, known as 'Notch', and Mojang co-founder.",
+        "role": "Programmer"
+      }
+    },
+    {
+      "id": "dev:sam-lake",
+      "label": "Sam Lake",
+      "properties": {
+        "description": "Remedy's creative director and writer of Max Payne, Control, and Alan Wake.",
+        "role": "Writer"
+      }
+    },
+    {
+      "id": "dev:shigeru-miyamoto",
+      "label": "Shigeru Miyamoto",
+      "properties": {
+        "description": "Nintendo's iconic designer, creator of Mario and The Legend of Zelda.",
+        "role": "Designer"
+      }
+    },
+    {
+      "id": "dev:jason-west",
+      "label": "Jason West",
+      "properties": {
+        "description": "Co-founder of Respawn and former Infinity Ward technical lead.",
+        "role": "Programmer"
+      }
+    },
+    {
+      "id": "dev:cevat-yerli",
+      "label": "Cevat Yerli",
+      "properties": {
+        "description": "Crytek co-founder who led development of Far Cry and Crysis.",
+        "role": "Executive"
+      }
+    }
+  ]
+}

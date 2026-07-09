@@ -1,7 +1,149 @@
 {
   "type": "Engine",
   "nodes": [
-    {"id": "engine:idtech1", "label": "id Tech 1", "properties": {}},
-    {"id": "engine:goldsrc", "label": "GoldSrc", "properties": {}}
+    {
+      "id": "engine:idtech1",
+      "label": "id Tech 1",
+      "properties": {
+        "description": "The DOOM engine (1993) that popularized fast, texture-mapped pseudo-3D and defined the early FPS.",
+        "creator": "id Software",
+        "first_year": 1993
+      }
+    },
+    {
+      "id": "engine:idtech3",
+      "label": "id Tech 3",
+      "properties": {
+        "description": "The Quake III engine (1999), widely licensed for a generation of late-90s and 2000s shooters.",
+        "creator": "id Software",
+        "first_year": 1999
+      }
+    },
+    {
+      "id": "engine:goldsrc",
+      "label": "GoldSrc",
+      "properties": {
+        "description": "Valve's heavily modified Quake engine that powered Half-Life and Counter-Strike.",
+        "creator": "Valve",
+        "first_year": 1998
+      }
+    },
+    {
+      "id": "engine:source",
+      "label": "Source",
+      "properties": {
+        "description": "Valve's engine behind Half-Life 2, Portal, and Team Fortress 2, known for physics and facial animation.",
+        "creator": "Valve",
+        "first_year": 2004
+      }
+    },
+    {
+      "id": "engine:source2",
+      "label": "Source 2",
+      "properties": {
+        "description": "Valve's successor to Source, powering Dota 2, Half-Life: Alyx, and Counter-Strike 2.",
+        "creator": "Valve",
+        "first_year": 2015
+      }
+    },
+    {
+      "id": "engine:unreal",
+      "label": "Unreal Engine 1",
+      "properties": {
+        "description": "Epic's original 1998 engine that launched the long-running Unreal Engine lineage.",
+        "creator": "Epic Games",
+        "first_year": 1998
+      }
+    },
+    {
+      "id": "engine:unreal4",
+      "label": "Unreal Engine 4",
+      "properties": {
+        "description": "Epic's ubiquitous 2014 engine with Blueprint visual scripting, adopted across the AAA industry.",
+        "creator": "Epic Games",
+        "first_year": 2014
+      }
+    },
+    {
+      "id": "engine:unreal5",
+      "label": "Unreal Engine 5",
+      "properties": {
+        "description": "Epic's 2022 engine introducing Nanite virtualized geometry and Lumen global illumination.",
+        "creator": "Epic Games",
+        "first_year": 2022
+      }
+    },
+    {
+      "id": "engine:unity",
+      "label": "Unity",
+      "properties": {
+        "description": "A cross-platform engine dominant in indie and mobile development for its accessibility.",
+        "creator": "Unity Technologies",
+        "first_year": 2005
+      }
+    },
+    {
+      "id": "engine:redengine",
+      "label": "REDengine",
+      "properties": {
+        "description": "CD Projekt Red's in-house engine built for open-world RPGs like The Witcher and Cyberpunk.",
+        "creator": "CD Projekt Red",
+        "first_year": 2011
+      }
+    },
+    {
+      "id": "engine:creation",
+      "label": "Creation Engine",
+      "properties": {
+        "description": "Bethesda's engine powering Skyrim, Fallout 4, and Starfield's dense, moddable open worlds.",
+        "creator": "Bethesda Game Studios",
+        "first_year": 2011
+      }
+    },
+    {
+      "id": "engine:frostbite",
+      "label": "Frostbite",
+      "properties": {
+        "description": "DICE's engine used across EA for Battlefield, FIFA, and other high-fidelity titles.",
+        "creator": "DICE",
+        "first_year": 2008
+      }
+    },
+    {
+      "id": "engine:cryengine",
+      "label": "CryEngine",
+      "properties": {
+        "description": "Crytek's engine famed for cutting-edge graphics, debuting with Far Cry and Crysis.",
+        "creator": "Crytek",
+        "first_year": 2004
+      }
+    },
+    {
+      "id": "engine:rage",
+      "label": "RAGE",
+      "properties": {
+        "description": "Rockstar's Advanced Game Engine behind Grand Theft Auto V and Red Dead Redemption 2.",
+        "creator": "Rockstar Games",
+        "first_year": 2006
+      }
+    },
+    {
+      "id": "engine:decima",
+      "label": "Decima",
+      "properties": {
+        "description": "Guerrilla Games' engine powering Horizon Zero Dawn and Death Stranding.",
+        "creator": "Guerrilla Games",
+        "first_year": 2013
+      }
+    },
+    {
+      "id": "engine:anvil",
+      "label": "Anvil",
+      "properties": {
+        "description": "Ubisoft's engine driving the Assassin's Creed series and other open-world titles.",
+        "creator": "Ubisoft Montreal",
+        "first_year": 2007
+      }
+    }
   ]
 }

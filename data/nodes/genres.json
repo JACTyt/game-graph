@@ -1,6 +1,82 @@
 {
   "type": "Genre",
   "nodes": [
-    {"id": "genre:fps", "label": "First-Person Shooter", "properties": {}}
+    {
+      "id": "genre:fps",
+      "label": "First-Person Shooter",
+      "properties": {
+        "description": "Combat viewed through the eyes of the player, the genre id Software helped invent."
+      }
+    },
+    {
+      "id": "genre:tps",
+      "label": "Third-Person Shooter",
+      "properties": {
+        "description": "Shooting action with an over-the-shoulder or behind-the-character camera."
+      }
+    },
+    {
+      "id": "genre:rpg",
+      "label": "Role-Playing Game",
+      "properties": {
+        "description": "Character-driven games emphasizing progression, choice, and narrative."
+      }
+    },
+    {
+      "id": "genre:action-rpg",
+      "label": "Action RPG",
+      "properties": {
+        "description": "RPGs with real-time action combat rather than turn-based systems."
+      }
+    },
+    {
+      "id": "genre:open-world",
+      "label": "Open World",
+      "properties": {
+        "description": "Games offering a large, freely explorable environment."
+      }
+    },
+    {
+      "id": "genre:battle-royale",
+      "label": "Battle Royale",
+      "properties": {
+        "description": "Last-player-standing matches on a shrinking map, popularized in the late 2010s."
+      }
+    },
+    {
+      "id": "genre:moba",
+      "label": "MOBA",
+      "properties": {
+        "description": "Multiplayer online battle arena games centered on team-based lane combat."
+      }
+    },
+    {
+      "id": "genre:survival-horror",
+      "label": "Survival Horror",
+      "properties": {
+        "description": "Tense games emphasizing scarce resources and dread, defined by Resident Evil."
+      }
+    },
+    {
+      "id": "genre:soulslike",
+      "label": "Soulslike",
+      "properties": {
+        "description": "Punishing action RPGs modeled on FromSoftware's Dark Souls formula."
+      }
+    },
+    {
+      "id": "genre:sandbox",
+      "label": "Sandbox",
+      "properties": {
+        "description": "Open-ended games prioritizing creation and player-driven goals."
+      }
+    },
+    {
+      "id": "genre:action-adventure",
+      "label": "Action-Adventure",
+      "properties": {
+        "description": "A blend of combat, exploration, and narrative-driven set pieces."
+      }
+    }
   ]
 }

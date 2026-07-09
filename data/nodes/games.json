@@ -1,10 +1,357 @@
 {
   "type": "Game",
   "nodes": [
-    {"id": "game:doom", "label": "DOOM", "properties": {"release_year": 1993}},
-    {"id": "game:quake", "label": "Quake", "properties": {"release_year": 1996}},
-    {"id": "game:half-life", "label": "Half-Life", "properties": {"release_year": 1998}},
-    {"id": "game:counter-strike", "label": "Counter-Strike", "properties": {"release_year": 2000}},
-    {"id": "game:valorant", "label": "Valorant", "properties": {"release_year": 2020}}
+    {
+      "id": "game:doom",
+      "label": "DOOM",
+      "properties": {
+        "description": "The 1993 shareware phenomenon that defined the first-person shooter.",
+        "release_year": 1993
+      }
+    },
+    {
+      "id": "game:doom-eternal",
+      "label": "DOOM Eternal",
+      "properties": {
+        "description": "The hyper-kinetic 2020 sequel to the rebooted DOOM.",
+        "release_year": 2020
+      }
+    },
+    {
+      "id": "game:quake",
+      "label": "Quake",
+      "properties": {
+        "description": "id Software's fully 3D 1996 shooter and multiplayer pioneer.",
+        "release_year": 1996
+      }
+    },
+    {
+      "id": "game:quake-3",
+      "label": "Quake III Arena",
+      "properties": {
+        "description": "A 1999 arena shooter built purely for competitive multiplayer.",
+        "release_year": 1999
+      }
+    },
+    {
+      "id": "game:half-life",
+      "label": "Half-Life",
+      "properties": {
+        "description": "Valve's 1998 debut that fused storytelling with the FPS.",
+        "release_year": 1998
+      }
+    },
+    {
+      "id": "game:half-life-2",
+      "label": "Half-Life 2",
+      "properties": {
+        "description": "The acclaimed 2004 sequel showcasing physics-based gameplay.",
+        "release_year": 2004
+      }
+    },
+    {
+      "id": "game:portal",
+      "label": "Portal",
+      "properties": {
+        "description": "Valve's 2007 first-person puzzle game built around a portal gun.",
+        "release_year": 2007
+      }
+    },
+    {
+      "id": "game:portal-2",
+      "label": "Portal 2",
+      "properties": {
+        "description": "The expanded 2011 sequel with co-op and richer narrative.",
+        "release_year": 2011
+      }
+    },
+    {
+      "id": "game:team-fortress-2",
+      "label": "Team Fortress 2",
+      "properties": {
+        "description": "Valve's class-based multiplayer shooter, free-to-play since 2011.",
+        "release_year": 2007
+      }
+    },
+    {
+      "id": "game:counter-strike",
+      "label": "Counter-Strike",
+      "properties": {
+        "description": "The 1999 Half-Life mod that became the definitive tactical shooter.",
+        "release_year": 2000
+      }
+    },
+    {
+      "id": "game:cs-go",
+      "label": "Counter-Strike: Global Offensive",
+      "properties": {
+        "description": "The 2012 entry that carried Counter-Strike into modern esports.",
+        "release_year": 2012
+      }
+    },
+    {
+      "id": "game:dota-2",
+      "label": "Dota 2",
+      "properties": {
+        "description": "Valve's 2013 MOBA and home to the record-breaking International tournament.",
+        "release_year": 2013
+      }
+    },
+    {
+      "id": "game:valorant",
+      "label": "Valorant",
+      "properties": {
+        "description": "Riot's 2020 tactical shooter blending Counter-Strike gunplay with hero abilities.",
+        "release_year": 2020
+      }
+    },
+    {
+      "id": "game:league-of-legends",
+      "label": "League of Legends",
+      "properties": {
+        "description": "Riot's 2009 MOBA, one of the most-played games in the world.",
+        "release_year": 2009
+      }
+    },
+    {
+      "id": "game:the-witcher-3",
+      "label": "The Witcher 3: Wild Hunt",
+      "properties": {
+        "description": "CD Projekt Red's 2015 open-world RPG, widely hailed as a genre high point.",
+        "release_year": 2015
+      }
+    },
+    {
+      "id": "game:cyberpunk-2077",
+      "label": "Cyberpunk 2077",
+      "properties": {
+        "description": "CD Projekt Red's 2020 dystopian open-world RPG set in Night City.",
+        "release_year": 2020
+      }
+    },
+    {
+      "id": "game:skyrim",
+      "label": "The Elder Scrolls V: Skyrim",
+      "properties": {
+        "description": "Bethesda's endlessly moddable 2011 fantasy RPG.",
+        "release_year": 2011
+      }
+    },
+    {
+      "id": "game:fallout-4",
+      "label": "Fallout 4",
+      "properties": {
+        "description": "Bethesda's 2015 post-apocalyptic RPG with settlement building.",
+        "release_year": 2015
+      }
+    },
+    {
+      "id": "game:starfield",
+      "label": "Starfield",
+      "properties": {
+        "description": "Bethesda's 2023 space-faring RPG spanning a thousand planets.",
+        "release_year": 2023
+      }
+    },
+    {
+      "id": "game:gta-4",
+      "label": "Grand Theft Auto IV",
+      "properties": {
+        "description": "Rockstar's gritty 2008 depiction of Liberty City.",
+        "release_year": 2008
+      }
+    },
+    {
+      "id": "game:gta-5",
+      "label": "Grand Theft Auto V",
+      "properties": {
+        "description": "Rockstar's 2013 blockbuster and one of the best-selling games ever.",
+        "release_year": 2013
+      }
+    },
+    {
+      "id": "game:red-dead-2",
+      "label": "Red Dead Redemption 2",
+      "properties": {
+        "description": "Rockstar's sweeping 2018 open-world Western.",
+        "release_year": 2018
+      }
+    },
+    {
+      "id": "game:the-last-of-us",
+      "label": "The Last of Us",
+      "properties": {
+        "description": "Naughty Dog's 2013 post-apocalyptic survival drama.",
+        "release_year": 2013
+      }
+    },
+    {
+      "id": "game:the-last-of-us-2",
+      "label": "The Last of Us Part II",
+      "properties": {
+        "description": "Naughty Dog's divisive, ambitious 2020 sequel.",
+        "release_year": 2020
+      }
+    },
+    {
+      "id": "game:uncharted-4",
+      "label": "Uncharted 4: A Thief's End",
+      "properties": {
+        "description": "Naughty Dog's cinematic 2016 conclusion to Nathan Drake's story.",
+        "release_year": 2016
+      }
+    },
+    {
+      "id": "game:dark-souls",
+      "label": "Dark Souls",
+      "properties": {
+        "description": "FromSoftware's 2011 action RPG that launched the Soulslike genre.",
+        "release_year": 2011
+      }
+    },
+    {
+      "id": "game:bloodborne",
+      "label": "Bloodborne",
+      "properties": {
+        "description": "FromSoftware's fast, gothic 2015 PlayStation exclusive.",
+        "release_year": 2015
+      }
+    },
+    {
+      "id": "game:sekiro",
+      "label": "Sekiro: Shadows Die Twice",
+      "properties": {
+        "description": "FromSoftware's 2019 posture-based samurai action game.",
+        "release_year": 2019
+      }
+    },
+    {
+      "id": "game:elden-ring",
+      "label": "Elden Ring",
+      "properties": {
+        "description": "FromSoftware's genre-defining 2022 open-world Soulslike, co-written with George R. R. Martin.",
+        "release_year": 2022
+      }
+    },
+    {
+      "id": "game:god-of-war",
+      "label": "God of War",
+      "properties": {
+        "description": "Santa Monica Studio's 2018 reinvention of Kratos in Norse mythology.",
+        "release_year": 2018
+      }
+    },
+    {
+      "id": "game:god-of-war-ragnarok",
+      "label": "God of War Ragnarök",
+      "properties": {
+        "description": "The 2022 sequel concluding the Norse saga.",
+        "release_year": 2022
+      }
+    },
+    {
+      "id": "game:horizon-zero-dawn",
+      "label": "Horizon Zero Dawn",
+      "properties": {
+        "description": "Guerrilla Games' 2017 open-world adventure of machines and tribes.",
+        "release_year": 2017
+      }
+    },
+    {
+      "id": "game:spider-man",
+      "label": "Marvel's Spider-Man",
+      "properties": {
+        "description": "Insomniac's 2018 open-world superhero adventure.",
+        "release_year": 2018
+      }
+    },
+    {
+      "id": "game:assassins-creed-2",
+      "label": "Assassin's Creed II",
+      "properties": {
+        "description": "Ubisoft Montreal's 2009 Renaissance-set entry that defined the series.",
+        "release_year": 2009
+      }
+    },
+    {
+      "id": "game:halo-ce",
+      "label": "Halo: Combat Evolved",
+      "properties": {
+        "description": "Bungie's 2001 launch title that redefined the console FPS.",
+        "release_year": 2001
+      }
+    },
+    {
+      "id": "game:minecraft",
+      "label": "Minecraft",
+      "properties": {
+        "description": "Mojang's 2011 sandbox and the best-selling video game of all time.",
+        "release_year": 2011
+      }
+    },
+    {
+      "id": "game:apex-legends",
+      "label": "Apex Legends",
+      "properties": {
+        "description": "Respawn's 2019 hero-based battle royale.",
+        "release_year": 2019
+      }
+    },
+    {
+      "id": "game:titanfall-2",
+      "label": "Titanfall 2",
+      "properties": {
+        "description": "Respawn's acclaimed 2016 mech-and-pilot shooter.",
+        "release_year": 2016
+      }
+    },
+    {
+      "id": "game:battlefield-3",
+      "label": "Battlefield 3",
+      "properties": {
+        "description": "DICE's 2011 military shooter showcasing the Frostbite 2 engine.",
+        "release_year": 2011
+      }
+    },
+    {
+      "id": "game:crysis",
+      "label": "Crysis",
+      "properties": {
+        "description": "Crytek's 2007 shooter infamous for punishing hardware demands.",
+        "release_year": 2007
+      }
+    },
+    {
+      "id": "game:resident-evil-4",
+      "label": "Resident Evil 4",
+      "properties": {
+        "description": "Capcom's 2005 over-the-shoulder reinvention of survival horror.",
+        "release_year": 2005
+      }
+    },
+    {
+      "id": "game:resident-evil-village",
+      "label": "Resident Evil Village",
+      "properties": {
+        "description": "Capcom's 2021 first-person survival horror entry.",
+        "release_year": 2021
+      }
+    },
+    {
+      "id": "game:control",
+      "label": "Control",
+      "properties": {
+        "description": "Remedy's 2019 supernatural third-person action game.",
+        "release_year": 2019
+      }
+    },
+    {
+      "id": "game:alan-wake-2",
+      "label": "Alan Wake 2",
+      "properties": {
+        "description": "Remedy's 2023 survival-horror sequel and Unreal Engine 5 showcase.",
+        "release_year": 2023
+      }
+    }
   ]
 }

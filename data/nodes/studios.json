@@ -1,8 +1,194 @@
 {
   "type": "Studio",
   "nodes": [
-    {"id": "studio:id-software", "label": "id Software", "properties": {"country": "USA"}},
-    {"id": "studio:valve", "label": "Valve", "properties": {"country": "USA"}},
-    {"id": "studio:riot-games", "label": "Riot Games", "properties": {"country": "USA"}}
+    {
+      "id": "studio:id-software",
+      "label": "id Software",
+      "properties": {
+        "description": "Texas pioneers of the FPS, creators of DOOM, Quake, and the id Tech engines.",
+        "country": "USA",
+        "founded": 1991
+      }
+    },
+    {
+      "id": "studio:valve",
+      "label": "Valve",
+      "properties": {
+        "description": "Creator of Half-Life, Portal, and the Steam platform, known for Source engine tech.",
+        "country": "USA",
+        "founded": 1996
+      }
+    },
+    {
+      "id": "studio:riot-games",
+      "label": "Riot Games",
+      "properties": {
+        "description": "Developer of League of Legends and Valorant, a leader in competitive online games.",
+        "country": "USA",
+        "founded": 2006
+      }
+    },
+    {
+      "id": "studio:cd-projekt-red",
+      "label": "CD Projekt Red",
+      "properties": {
+        "description": "Polish studio behind The Witcher series and Cyberpunk 2077.",
+        "country": "Poland",
+        "founded": 2002
+      }
+    },
+    {
+      "id": "studio:bethesda-game-studios",
+      "label": "Bethesda Game Studios",
+      "properties": {
+        "description": "Makers of sprawling open-world RPGs including Skyrim, Fallout, and Starfield.",
+        "country": "USA",
+        "founded": 2001
+      }
+    },
+    {
+      "id": "studio:rockstar-games",
+      "label": "Rockstar Games",
+      "properties": {
+        "description": "Creator of the Grand Theft Auto and Red Dead Redemption open-world franchises.",
+        "country": "USA",
+        "founded": 1998
+      }
+    },
+    {
+      "id": "studio:naughty-dog",
+      "label": "Naughty Dog",
+      "properties": {
+        "description": "Sony first-party studio behind Uncharted and The Last of Us.",
+        "country": "USA",
+        "founded": 1984
+      }
+    },
+    {
+      "id": "studio:fromsoftware",
+      "label": "FromSoftware",
+      "properties": {
+        "description": "Japanese studio that defined the Soulslike with Dark Souls, Bloodborne, and Elden Ring.",
+        "country": "Japan",
+        "founded": 1986
+      }
+    },
+    {
+      "id": "studio:epic-games",
+      "label": "Epic Games",
+      "properties": {
+        "description": "Creator of Unreal Engine and Fortnite, a major force in engine technology.",
+        "country": "USA",
+        "founded": 1991
+      }
+    },
+    {
+      "id": "studio:mojang",
+      "label": "Mojang Studios",
+      "properties": {
+        "description": "Swedish studio behind Minecraft, the best-selling video game of all time.",
+        "country": "Sweden",
+        "founded": 2009
+      }
+    },
+    {
+      "id": "studio:ubisoft-montreal",
+      "label": "Ubisoft Montreal",
+      "properties": {
+        "description": "Ubisoft's flagship studio, creator of Assassin's Creed and Far Cry.",
+        "country": "Canada",
+        "founded": 1997
+      }
+    },
+    {
+      "id": "studio:guerrilla-games",
+      "label": "Guerrilla Games",
+      "properties": {
+        "description": "Dutch Sony studio behind Killzone and the Horizon series.",
+        "country": "Netherlands",
+        "founded": 2000
+      }
+    },
+    {
+      "id": "studio:insomniac-games",
+      "label": "Insomniac Games",
+      "properties": {
+        "description": "Sony studio known for Ratchet & Clank and Marvel's Spider-Man.",
+        "country": "USA",
+        "founded": 1994
+      }
+    },
+    {
+      "id": "studio:santa-monica",
+      "label": "Santa Monica Studio",
+      "properties": {
+        "description": "Sony first-party studio behind the God of War series.",
+        "country": "USA",
+        "founded": 1999
+      }
+    },
+    {
+      "id": "studio:respawn",
+      "label": "Respawn Entertainment",
+      "properties": {
+        "description": "Founded by ex-Infinity Ward leads, creator of Titanfall and Apex Legends.",
+        "country": "USA",
+        "founded": 2010
+      }
+    },
+    {
+      "id": "studio:capcom",
+      "label": "Capcom",
+      "properties": {
+        "description": "Japanese publisher-developer behind Resident Evil, Street Fighter, and Monster Hunter.",
+        "country": "Japan",
+        "founded": 1979
+      }
+    },
+    {
+      "id": "studio:crytek",
+      "label": "Crytek",
+      "properties": {
+        "description": "German studio and CryEngine maker known for the graphically ambitious Crysis.",
+        "country": "Germany",
+        "founded": 1999
+      }
+    },
+    {
+      "id": "studio:dice",
+      "label": "DICE",
+      "properties": {
+        "description": "Swedish EA studio behind the Battlefield series and the Frostbite engine.",
+        "country": "Sweden",
+        "founded": 1992
+      }
+    },
+    {
+      "id": "studio:bungie",
+      "label": "Bungie",
+      "properties": {
+        "description": "Creator of Halo and Destiny, a pioneer of the console shooter.",
+        "country": "USA",
+        "founded": 1991
+      }
+    },
+    {
+      "id": "studio:remedy",
+      "label": "Remedy Entertainment",
+      "properties": {
+        "description": "Finnish studio behind Max Payne, Control, and Alan Wake.",
+        "country": "Finland",
+        "founded": 1995
+      }
+    },
+    {
+      "id": "studio:nintendo-epd",
+      "label": "Nintendo EPD",
+      "properties": {
+        "description": "Nintendo's internal division behind Mario, Zelda, and most first-party hits.",
+        "country": "Japan",
+        "founded": 2015
+      }
+    }
   ]
 }

@@ -12,6 +12,7 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 ALLOWED_EDGE_TYPES = {
     "DEVELOPED_BY", "PUBLISHED_BY", "USES_ENGINE", "INSPIRED_BY",
     "SEQUEL_TO", "WORKED_ON", "ACQUIRED_BY", "SIMILAR_TO", "HAS_GENRE",
+    "IN_FRANCHISE",
 }
 
 
