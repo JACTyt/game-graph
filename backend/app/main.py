@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import graph, query
+from app.routers import enrich, expand, graph, query
 
 
 def create_app() -> FastAPI:
@@ -14,6 +14,8 @@ def create_app() -> FastAPI:
     )
     app.include_router(graph.router)
     app.include_router(query.router)
+    app.include_router(enrich.router)
+    app.include_router(expand.router)
     return app
 
 

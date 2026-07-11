@@ -10,16 +10,32 @@ const CY_STYLE = [
       height: "data(size)",
       label: "data(label)",
       "font-family": "Inter, system-ui, sans-serif",
-      "font-size": "11px",
+      "font-size": "13px",
       "font-weight": 500,
-      color: "#cdd3e0",
+      color: "#e8ebf2",
       "text-valign": "bottom",
       "text-halign": "center",
-      "text-margin-y": 4,
-      "text-outline-width": 2,
+      "text-margin-y": 7,
+      "text-wrap": "wrap",
+      "text-max-width": "120px",
+      "text-outline-width": 3,
       "text-outline-color": "#0e1118",
       "border-width": 1,
       "border-color": "#0e1118",
+    },
+  },
+  {
+    selector: "node[image]",
+    style: {
+      "background-image": "data(image)",
+      "background-fit": "cover",
+      "background-image-crossorigin": "anonymous",
+      "background-color": "#0e1118",
+      shape: "round-rectangle",
+      width: "data(w)",
+      height: "data(h)",
+      "border-width": 2,
+      "border-color": "data(color)",
     },
   },
   {
@@ -45,15 +61,27 @@ const CY_STYLE = [
       "curve-style": "bezier",
       label: "data(type)",
       "font-family": "JetBrains Mono, monospace",
-      "font-size": "7px",
-      color: "#5b6478",
-      "text-outline-width": 2,
+      "font-size": "10px",
+      color: "#8891a3",
+      "text-outline-width": 3,
       "text-outline-color": "#0e1118",
+      "text-rotation": "autorotate",
     },
   },
 ];
 
-const LAYOUT = { name: "cose", animate: false, fit: true, padding: 40 };
+const LAYOUT = {
+  name: "cose",
+  animate: false,
+  fit: true,
+  padding: 70,
+  nodeRepulsion: 9000,
+  idealEdgeLength: 170,
+  edgeElasticity: 120,
+  nodeOverlap: 28,
+  gravity: 0.35,
+  componentSpacing: 140,
+};
 
 function elementSignature(elements) {
   return elements
@@ -62,7 +90,7 @@ function elementSignature(elements) {
     .join(",");
 }
 
-export function GraphCanvas({ elements, onNodeClick, selectedId }) {
+export function GraphCanvas({ elements, onNodeClick, selectedId, images = {} }) {
   const containerRef = useRef(null);
   const cyRef = useRef(null);
   const signatureRef = useRef("");
@@ -114,6 +142,36 @@ export function GraphCanvas({ elements, onNodeClick, selectedId }) {
     cy.nodes?.().removeClass?.("selected");
     if (selectedId) cy.getElementById?.(selectedId)?.addClass?.("selected");
   }, [selectedId, elements]);
+
+  // Paint wiki thumbnails onto existing nodes as data — never rebuilds the
+  // graph, so positions stay put when images arrive after layout. Each node is
+  // sized to its image's aspect ratio (portrait cover art → tall node, etc.),
+  // anchored to the node's degree-based base size.
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy || !cy.getElementById) return;
+    const apply = () => {
+      for (const [id, img] of Object.entries(images)) {
+        if (!img) continue;
+        const node = cy.getElementById(id);
+        if (!node || node.empty?.()) continue;
+        const base = node.data("size") || 40;
+        const maxDim = base * 1.7;
+        let w = maxDim;
+        let h = maxDim;
+        if (img.width && img.height) {
+          const aspect = img.width / img.height;
+          if (aspect >= 1) h = maxDim / aspect;
+          else w = maxDim * aspect;
+        }
+        node.data("image", img.url);
+        node.data("w", w);
+        node.data("h", h);
+      }
+    };
+    if (cy.batch) cy.batch(apply);
+    else apply();
+  }, [images, elements]);
 
   return (
     <div

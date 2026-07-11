@@ -1,14 +1,25 @@
 import { useEffect, useMemo, useState } from "react";
-import { fetchNode, fetchSeed, naturalQuery, searchNodes } from "./api/client.js";
+import {
+  expandNode,
+  fetchEnrichment,
+  fetchNode,
+  fetchNodeImages,
+  fetchSeed,
+  naturalQuery,
+  searchNodes,
+} from "./api/client.js";
 import { DetailPanel } from "./components/DetailPanel.jsx";
 import { FilterControl } from "./components/FilterControl.jsx";
 import { GraphCanvas } from "./components/GraphCanvas.jsx";
+import { GraphToolbar } from "./components/GraphToolbar.jsx";
 import { QueryBar } from "./components/QueryBar.jsx";
 import { ResizeHandle } from "./components/ResizeHandle.jsx";
 import { SearchBar } from "./components/SearchBar.jsx";
 import { NODE_TYPES } from "./constants.js";
 import { mergeGraph } from "./graph/merge.js";
+import { removeNodes, subNodeIds } from "./graph/prune.js";
 import { toElements } from "./graph/style.js";
+import { useMediaQuery } from "./hooks/useMediaQuery.js";
 import { useResizable } from "./hooks/useResizable.js";
 
 export default function App() {
@@ -16,23 +27,109 @@ export default function App() {
   const [activeTypes, setActiveTypes] = useState(NODE_TYPES);
   const [selectedId, setSelectedId] = useState(null);
   const [expandedIds, setExpandedIds] = useState(() => new Set());
+  const [enrichment, setEnrichment] = useState(null);
+  const [enrichLoading, setEnrichLoading] = useState(false);
+  const [images, setImages] = useState({});
+  const [expanding, setExpanding] = useState(false);
+  const [actionNote, setActionNote] = useState("");
 
+  const compact = useMediaQuery("(max-width: 900px)");
   const sidebar = useResizable({ axis: "x", initial: 200, min: 140, max: 420 });
   const header = useResizable({ axis: "y", initial: 56, min: 44, max: 160 });
-  const detail = useResizable({ axis: "y", inverted: true, initial: 220, min: 120, max: 500 });
+  const detail = useResizable({ axis: "x", inverted: true, initial: 400, min: 300, max: 680 });
 
   useEffect(() => {
     fetchSeed().then(setGraph);
   }, []);
 
-  async function handleNodeClick(id) {
+  // Pull a live Wikipedia summary for the selected node. Cancels on rapid
+  // re-selection so a slow response can't overwrite a newer one.
+  useEffect(() => {
+    if (!selectedId) {
+      setEnrichment(null);
+      setEnrichLoading(false);
+      return;
+    }
+    let active = true;
+    setEnrichment(null);
+    setEnrichLoading(true);
+    setActionNote("");
+    fetchEnrichment(selectedId).then((data) => {
+      if (!active) return;
+      setEnrichment(data);
+      setEnrichLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [selectedId]);
+
+  // Lazily fetch wiki thumbnails for nodes we haven't looked up yet. Misses are
+  // stored as null so we never re-request them.
+  useEffect(() => {
+    const missing = graph.nodes.map((n) => n.id).filter((id) => !(id in images));
+    if (!missing.length) return;
+    let active = true;
+    fetchNodeImages(missing).then((map) => {
+      if (!active) return;
+      setImages((prev) => {
+        const next = { ...prev };
+        for (const id of missing) next[id] = map[id] ?? null;
+        return next;
+      });
+    });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [graph]);
+
+  // Clicking a node only reads it — selection never mutates the graph, so the
+  // layout stays put. Growing the graph is an explicit toolbar action.
+  function handleNodeClick(id) {
     setSelectedId(id);
-    // Neighbors are fetched once per node; re-selecting a known node just
-    // updates the highlight and detail panel without reshuffling the graph.
-    if (expandedIds.has(id)) return;
+  }
+
+  async function handleLoadNeighbors(id) {
+    if (expandedIds.has(id)) {
+      setActionNote("Neighbors already loaded.");
+      return;
+    }
     const neighbors = await fetchNode(id);
     setExpandedIds((current) => new Set(current).add(id));
+    const added = neighbors.nodes?.length ?? 0;
+    setActionNote(added ? `Loaded ${added} connected node${added === 1 ? "" : "s"}.` : "No new neighbors.");
     setGraph((current) => mergeGraph(current, neighbors));
+  }
+
+  async function handleExpand(id) {
+    setExpanding(true);
+    setActionNote("");
+    const fragment = await expandNode(id);
+    setExpanding(false);
+    const added = fragment.edges?.length ?? 0;
+    setActionNote(
+      added
+        ? `Added ${added} connection${added === 1 ? "" : "s"} from Wikidata.`
+        : "No new connections found.",
+    );
+    setGraph((current) => mergeGraph(current, fragment));
+  }
+
+  function handleRemove(mode) {
+    if (!selectedNode) return;
+    const id = selectedNode.id;
+    const subs = subNodeIds(graph, id);
+    const ids = mode === "node" ? [id] : mode === "sub" ? subs : [id, ...subs];
+    if (!ids.length) return;
+    setGraph((current) => removeNodes(current, ids));
+    setExpandedIds((current) => {
+      const next = new Set(current);
+      ids.forEach((x) => next.delete(x));
+      return next;
+    });
+    if (mode !== "sub") setSelectedId(null);
+    setActionNote(`Removed ${ids.length} node${ids.length === 1 ? "" : "s"}.`);
   }
 
   function resetGraph(next) {
@@ -86,14 +183,26 @@ export default function App() {
     [graph, selectedId],
   );
 
-  const detailHeight = selectedNode ? detail.size : 0;
-  const gridStyle = {
-    gridTemplateColumns: `${sidebar.size}px 1fr`,
-    gridTemplateRows: `${header.size}px 1fr ${detailHeight}px`,
-  };
+  const subCount = useMemo(
+    () => (selectedNode ? subNodeIds(graph, selectedNode.id).length : 0),
+    [graph, selectedNode],
+  );
+
+  // On narrow screens the detail panel becomes a fixed overlay drawer instead
+  // of a grid column, so it never crushes the graph.
+  const detailWidth = selectedNode && !compact ? detail.size : 0;
+  const gridStyle = compact
+    ? {
+        gridTemplateColumns: `${sidebar.size}px 1fr`,
+        gridTemplateRows: `${header.size}px 1fr`,
+      }
+    : {
+        gridTemplateColumns: `${sidebar.size}px 1fr ${detailWidth}px`,
+        gridTemplateRows: `${header.size}px 1fr`,
+      };
 
   return (
-    <div className="app" style={gridStyle}>
+    <div className={`app${compact ? " app--compact" : ""}`} style={gridStyle}>
       <header className="app-header">
         <div className="brand">
           <svg className="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -142,21 +251,37 @@ export default function App() {
           elements={elements}
           onNodeClick={handleNodeClick}
           selectedId={selectedId}
+          images={images}
         />
+        {selectedNode && (
+          <GraphToolbar
+            node={selectedNode}
+            subCount={subCount}
+            onLoadNeighbors={() => handleLoadNeighbors(selectedNode.id)}
+            onExpand={() => handleExpand(selectedNode.id)}
+            expanding={expanding}
+            onRemove={handleRemove}
+            note={actionNote}
+          />
+        )}
       </main>
 
       {selectedNode && (
-        <div className="app-detail">
-          <ResizeHandle
-            orientation="horizontal"
-            handleProps={detail.handleProps}
-            label="Resize details"
-            className="resize-handle--detail"
-          />
+        <div className={`app-detail${compact ? " app-detail--drawer" : ""}`}>
+          {!compact && (
+            <ResizeHandle
+              orientation="vertical"
+              handleProps={detail.handleProps}
+              label="Resize details"
+              className="resize-handle--detail"
+            />
+          )}
           <DetailPanel
             node={selectedNode}
             relationshipCount={relationshipCount}
             onClose={() => setSelectedId(null)}
+            enrichment={enrichment}
+            loading={enrichLoading}
           />
         </div>
       )}

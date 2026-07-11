@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchNode, fetchSeed, naturalQuery, searchNodes } from "../api/client.js";
+import {
+  fetchNode,
+  fetchNodeImages,
+  fetchSeed,
+  naturalQuery,
+  searchNodes,
+} from "../api/client.js";
 
 function mockFetch(status, body) {
   global.fetch = vi.fn().mockResolvedValue({
@@ -35,6 +41,23 @@ describe("api client", () => {
     expect(global.fetch).toHaveBeenCalledWith(
       "http://localhost:8000/api/graph/search?q=doom",
     );
+  });
+
+  it("fetchNodeImages posts ids and returns the map", async () => {
+    mockFetch(200, { "game:doom": "https://img/doom.png" });
+    const map = await fetchNodeImages(["game:doom", "studio:valve"]);
+    expect(map).toEqual({ "game:doom": "https://img/doom.png" });
+    expect(global.fetch).toHaveBeenCalledWith(
+      "http://localhost:8000/api/enrich/images",
+      expect.objectContaining({ method: "POST" }),
+    );
+  });
+
+  it("fetchNodeImages short-circuits on an empty list", async () => {
+    global.fetch = vi.fn();
+    const map = await fetchNodeImages([]);
+    expect(map).toEqual({});
+    expect(global.fetch).not.toHaveBeenCalled();
   });
 
   it("naturalQuery returns ok:true with the graph on 200", async () => {

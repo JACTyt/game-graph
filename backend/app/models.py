@@ -20,6 +20,17 @@ class Graph(BaseModel):
     edges: list[GraphEdge] = Field(default_factory=list)
 
 
+class EnrichmentResult(BaseModel):
+    found: bool
+    source: str = "Wikipedia"
+    title: str | None = None
+    extract: str | None = None
+    thumbnail: str | None = None
+    thumbnail_width: int | None = None
+    thumbnail_height: int | None = None
+    url: str | None = None
+
+
 class ErrorBody(BaseModel):
     type: str
     message: str

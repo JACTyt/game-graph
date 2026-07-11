@@ -15,6 +15,41 @@ export async function searchNodes(q) {
   return resp.json();
 }
 
+export async function fetchEnrichment(id) {
+  try {
+    const resp = await fetch(`${BASE_URL}/api/enrich/${encodeURIComponent(id)}`);
+    if (!resp.ok) return { found: false };
+    return resp.json();
+  } catch {
+    return { found: false };
+  }
+}
+
+export async function fetchNodeImages(ids) {
+  if (!ids.length) return {};
+  try {
+    const resp = await fetch(`${BASE_URL}/api/enrich/images`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ids }),
+    });
+    if (!resp.ok) return {};
+    return resp.json();
+  } catch {
+    return {};
+  }
+}
+
+export async function expandNode(id) {
+  try {
+    const resp = await fetch(`${BASE_URL}/api/expand/${encodeURIComponent(id)}`);
+    if (!resp.ok) return { nodes: [], edges: [] };
+    return resp.json();
+  } catch {
+    return { nodes: [], edges: [] };
+  }
+}
+
 export async function naturalQuery(question) {
   const resp = await fetch(`${BASE_URL}/api/query/natural`, {
     method: "POST",

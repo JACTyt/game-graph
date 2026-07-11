@@ -6,7 +6,8 @@
       "label": "DOOM",
       "properties": {
         "description": "The 1993 shareware phenomenon that defined the first-person shooter.",
-        "release_year": 1993
+        "release_year": 1993,
+        "wikipedia": "Doom (1993 video game)"
       }
     },
     {
@@ -182,7 +183,8 @@
       "label": "The Last of Us",
       "properties": {
         "description": "Naughty Dog's 2013 post-apocalyptic survival drama.",
-        "release_year": 2013
+        "release_year": 2013,
+        "wikipedia": "The Last of Us"
       }
     },
     {
@@ -238,7 +240,8 @@
       "label": "God of War",
       "properties": {
         "description": "Santa Monica Studio's 2018 reinvention of Kratos in Norse mythology.",
-        "release_year": 2018
+        "release_year": 2018,
+        "wikipedia": "God of War (2018 video game)"
       }
     },
     {
@@ -262,7 +265,8 @@
       "label": "Marvel's Spider-Man",
       "properties": {
         "description": "Insomniac's 2018 open-world superhero adventure.",
-        "release_year": 2018
+        "release_year": 2018,
+        "wikipedia": "Marvel's Spider-Man (2018 video game)"
       }
     },
     {

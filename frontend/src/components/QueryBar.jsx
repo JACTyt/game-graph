@@ -1,3 +1,4 @@
+import { Sparkles } from "lucide-react";
 import { useState } from "react";
 
 export function QueryBar({ onSubmit }) {
@@ -28,8 +29,9 @@ export function QueryBar({ onSubmit }) {
         onChange={(e) => setQuestion(e.target.value)}
         aria-label="Natural language query"
       />
-      <button type="submit" disabled={loading}>
-        {loading ? "Asking…" : "Ask"}
+      <button type="submit" className="icon-button" disabled={loading} aria-label="Ask">
+        <Sparkles size={16} aria-hidden="true" />
+        <span className="icon-button__text">{loading ? "Asking…" : "Ask"}</span>
       </button>
       {error && (
         <p role="alert" className="query-error">

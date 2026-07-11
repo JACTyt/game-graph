@@ -30,10 +30,47 @@ describe("DetailPanel", () => {
     expect(screen.getByText(/No description available/)).toBeInTheDocument();
   });
 
+  it("prefers the Wikipedia extract and shows the image + source link", () => {
+    const enrichment = {
+      found: true,
+      extract: "A longer summary pulled live from Wikipedia.",
+      thumbnail: "https://upload.wikimedia.org/half-life.jpg",
+      url: "https://en.wikipedia.org/wiki/Half-Life_(video_game)",
+    };
+    render(<DetailPanel node={node} enrichment={enrichment} />);
+
+    expect(screen.getByText("A longer summary pulled live from Wikipedia.")).toBeInTheDocument();
+    expect(screen.queryByText("Valve's landmark 1998 FPS.")).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Half-Life" })).toHaveAttribute(
+      "src",
+      enrichment.thumbnail,
+    );
+    expect(screen.getByRole("link", { name: /Wikipedia/ })).toHaveAttribute("href", enrichment.url);
+  });
+
+  it("falls back to the local description while loading", () => {
+    render(<DetailPanel node={node} loading enrichment={null} />);
+    expect(screen.getByText("Valve's landmark 1998 FPS.")).toBeInTheDocument();
+    expect(screen.getByText(/Enriching from Wikipedia/)).toBeInTheDocument();
+  });
+
   it("calls onClose when the close button is clicked", () => {
     const onClose = vi.fn();
     render(<DetailPanel node={node} onClose={onClose} />);
     fireEvent.click(screen.getByLabelText("Close details"));
     expect(onClose).toHaveBeenCalled();
+  });
+
+  it("shows the expand button and calls onExpand", () => {
+    const onExpand = vi.fn();
+    render(<DetailPanel node={node} onExpand={onExpand} expandNote="Added 3 connections from Wikidata." />);
+    fireEvent.click(screen.getByRole("button", { name: /Expand from Wikidata/ }));
+    expect(onExpand).toHaveBeenCalled();
+    expect(screen.getByText("Added 3 connections from Wikidata.")).toBeInTheDocument();
+  });
+
+  it("hides the expand button when no handler is given", () => {
+    render(<DetailPanel node={node} />);
+    expect(screen.queryByRole("button", { name: /Expand from Wikidata/ })).not.toBeInTheDocument();
   });
 });

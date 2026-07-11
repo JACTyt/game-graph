@@ -16,7 +16,8 @@
       "properties": {
         "description": "Creator of Half-Life, Portal, and the Steam platform, known for Source engine tech.",
         "country": "USA",
-        "founded": 1996
+        "founded": 1996,
+        "wikipedia": "Valve Corporation"
       }
     },
     {
@@ -160,7 +161,8 @@
       "properties": {
         "description": "Swedish EA studio behind the Battlefield series and the Frostbite engine.",
         "country": "Sweden",
-        "founded": 1992
+        "founded": 1992,
+        "wikipedia": "DICE (company)"
       }
     },
     {

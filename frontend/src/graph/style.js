@@ -25,7 +25,7 @@ export function toElements(graph) {
   }
 
   const maxDegree = Math.max(1, ...degree.values());
-  const size = scaleSqrt().domain([0, maxDegree]).range([24, 64]);
+  const size = scaleSqrt().domain([0, maxDegree]).range([44, 96]);
 
   const nodeEls = nodes.map((n) => ({
     data: {

@@ -19,6 +19,14 @@ vi.mock("../api/client.js", () => ({
   fetchNode: vi.fn().mockResolvedValue({ nodes: [], edges: [] }),
   searchNodes: vi.fn().mockResolvedValue({ nodes: [], edges: [] }),
   naturalQuery: vi.fn().mockResolvedValue({ ok: true, graph: { nodes: [], edges: [] } }),
+  fetchEnrichment: vi
+    .fn()
+    .mockResolvedValue({ found: true, extract: "Live summary from Wikipedia.", url: "https://en.wikipedia.org/wiki/Doom" }),
+  fetchNodeImages: vi.fn().mockResolvedValue({}),
+  expandNode: vi.fn().mockResolvedValue({
+    nodes: [{ id: "wd:Q1", type: "Studio", label: "New Studio", properties: {} }],
+    edges: [{ id: "e-new", type: "DEVELOPED_BY", source: "game:doom", target: "wd:Q1" }],
+  }),
 }));
 
 vi.mock("cytoscape", () => ({
@@ -47,7 +55,29 @@ describe("App node selection", () => {
     });
 
     await waitFor(() => expect(screen.getByTestId("detail-panel")).toBeInTheDocument());
-    expect(screen.getByText("The 1993 shooter that defined the FPS.")).toBeInTheDocument();
+    // The live Wikipedia extract replaces the hand-authored one-liner once loaded.
+    await waitFor(() =>
+      expect(screen.getByText("Live summary from Wikipedia.")).toBeInTheDocument(),
+    );
+    expect(screen.getByText(/Read more on Wikipedia/)).toBeInTheDocument();
     expect(screen.getByText(/1 relationship in view/)).toBeInTheDocument();
+  });
+
+  it("merges the Wikidata fragment when Expand is clicked", async () => {
+    render(<App />);
+    await waitFor(() => expect(fetchSeed).toHaveBeenCalled());
+    await act(async () => {
+      tapHandler({ target: { id: () => "game:doom" } });
+    });
+    await waitFor(() => expect(screen.getByTestId("detail-panel")).toBeInTheDocument());
+
+    // Grow/remove actions now live in the floating toolbar, not the panel.
+    await act(async () => {
+      screen.getByRole("button", { name: "Wikidata" }).click();
+    });
+
+    await waitFor(() =>
+      expect(screen.getByText(/Added 1 connection from Wikidata/)).toBeInTheDocument(),
+    );
   });
 });

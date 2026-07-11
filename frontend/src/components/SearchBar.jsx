@@ -1,3 +1,4 @@
+import { Search } from "lucide-react";
 import { useState } from "react";
 
 export function SearchBar({ onSearch }) {
@@ -18,7 +19,9 @@ export function SearchBar({ onSearch }) {
         onChange={(e) => setQuery(e.target.value)}
         aria-label="Search nodes"
       />
-      <button type="submit">Search</button>
+      <button type="submit" className="icon-button" aria-label="Search">
+        <Search size={16} aria-hidden="true" />
+      </button>
     </form>
   );
 }

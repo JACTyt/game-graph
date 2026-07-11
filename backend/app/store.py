@@ -74,6 +74,24 @@ class GraphStore:
     def has(self, node_id: str) -> bool:
         return node_id in self.graph
 
+    def add_discovered(self, nodes, edges) -> None:
+        """Absorb nodes/edges discovered at runtime (e.g. from Wikidata) so they
+        become first-class: enrichable, browsable, and re-expandable."""
+        for node in nodes:
+            if node.id not in self.graph:
+                self.graph.add_node(
+                    node.id,
+                    type=node.type,
+                    label=node.label,
+                    properties=node.properties,
+                )
+        for edge in edges:
+            if edge.source in self.graph and edge.target in self.graph:
+                if not self.graph.has_edge(edge.source, edge.target, key=edge.id):
+                    self.graph.add_edge(
+                        edge.source, edge.target, key=edge.id, type=edge.type
+                    )
+
     def node(self, node_id: str) -> GraphNode:
         attrs = self.graph.nodes[node_id]
         return GraphNode(
