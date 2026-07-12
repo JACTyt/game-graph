@@ -5,6 +5,7 @@ import {
   fetchSeed,
   naturalQuery,
   searchNodes,
+  searchWikidata,
 } from "../api/client.js";
 
 function mockFetch(status, body) {
@@ -40,6 +41,15 @@ describe("api client", () => {
     await searchNodes("doom");
     expect(global.fetch).toHaveBeenCalledWith(
       "http://localhost:8000/api/graph/search?q=doom",
+    );
+  });
+
+  it("searchWikidata returns the ranked candidate list", async () => {
+    mockFetch(200, [{ id: "wd:Q17452", type: "Game", label: "Grand Theft Auto V" }]);
+    const result = await searchWikidata("gta 5");
+    expect(result[0].id).toBe("wd:Q17452");
+    expect(global.fetch).toHaveBeenCalledWith(
+      "http://localhost:8000/api/search/wikidata?q=gta%205",
     );
   });
 

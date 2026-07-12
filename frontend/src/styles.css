@@ -32,10 +32,11 @@ body {
 .app {
   display: grid;
   grid-template-columns: 220px 1fr 0;
-  grid-template-rows: 64px 1fr;
+  grid-template-rows: 64px 1fr 0;
   grid-template-areas:
-    "header  header  header"
-    "sidebar canvas  detail";
+    "header   header  header"
+    "sidebar  canvas  detail"
+    "timeline timeline timeline";
   height: 100vh;
 }
 
@@ -85,6 +86,67 @@ body {
 
 /* --- shared form controls ------------------------------------------------- */
 .query-bar, .search-bar { display: flex; gap: 6px; align-items: center; }
+
+.search-bar-wrap { position: relative; }
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: min(340px, 80vw);
+  max-height: 340px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+.search-results__msg {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.search-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.search-result:hover { background: var(--surface-3); }
+
+.search-result__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.search-result__label { font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+.search-result__meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.search-result__desc {
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
 input[type="text"] {
   font-family: var(--font-body);
@@ -142,6 +204,79 @@ button:disabled { opacity: 0.5; cursor: default; filter: none; }
 }
 .sidebar-inner { padding: 18px 16px; }
 
+/* --- graph controls (new / import / export) ------------------------------- */
+.graph-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.graph-controls button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 4px;
+}
+.graph-controls button:hover { color: var(--accent); border-color: var(--border-strong); }
+
+.controls-note {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* --- expand limit --------------------------------------------------------- */
+.expand-limit { margin-top: 20px; }
+.limit-select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 9px;
+  cursor: pointer;
+}
+.limit-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(76, 194, 255, 0.15);
+}
+
+/* --- timeline year filter ------------------------------------------------- */
+.year-filter { margin-top: 20px; }
+.year-filter__inputs { display: flex; align-items: center; gap: 8px; }
+.year-filter__dash { color: var(--muted-dim); }
+.year-input {
+  width: 100%;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 8px;
+  -moz-appearance: textfield;
+}
+.year-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(76, 194, 255, 0.15);
+}
+.year-input::-webkit-outer-spin-button,
+.year-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -198,6 +333,183 @@ button:disabled { opacity: 0.5; cursor: default; filter: none; }
     var(--bg);
 }
 
+/* --- timeline replay ------------------------------------------------------ */
+.timeline {
+  grid-area: timeline;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.timeline__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #06222f;
+  flex-shrink: 0;
+}
+.timeline__play:disabled { opacity: 0.4; }
+
+.timeline__restart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.timeline__restart:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
+.timeline__restart:disabled { opacity: 0.4; }
+
+.timeline__switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  background: transparent;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.timeline__switch:hover { filter: brightness(1.2); }
+.timeline.is-off .timeline__switch { color: var(--muted); }
+.timeline.is-off .timeline__track { opacity: 0.4; }
+.timeline.is-off .timeline__year { color: var(--muted-dim); }
+
+.timeline__year {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  min-width: 52px;
+  flex-shrink: 0;
+}
+
+.timeline__track {
+  position: relative;
+  flex: 1;
+  height: 34px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.timeline__axis {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--border-strong);
+  transform: translateY(-50%);
+}
+
+.timeline__played {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 2px;
+  background: var(--accent-dim);
+  transform: translateY(-50%);
+}
+
+.timeline__tick {
+  position: absolute;
+  top: 100%;
+  transform: translate(-50%, 2px);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted-dim);
+  pointer-events: none;
+}
+.timeline__tick::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 5px;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.timeline__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* A cluster groups same-year markers; multi clusters get a wider invisible hit
+   area so the markers can fan out on hover without the cursor slipping off. */
+.timeline__cluster {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+}
+.timeline__cluster.is-multi { width: 56px; height: 56px; }
+.timeline__cluster.is-open { z-index: 30; }
+
+.timeline__marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bg);
+  opacity: 0.4;
+  transition: transform 0.16s ease, opacity 0.15s, box-shadow 0.15s;
+}
+.timeline__marker.is-active { opacity: 1; }
+.timeline__marker:hover { opacity: 1; box-shadow: 0 0 0 3px rgba(76, 194, 255, 0.3); }
+
+.timeline__cluster-count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-50% - 12px));
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.timeline__head {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  pointer-events: none;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* During playback the head/progress glide between year steps (matches the
+   650ms replay step) instead of jumping. Scrubbing stays instant. */
+.timeline.is-playing .timeline__head { transition: left 0.65s linear; }
+.timeline.is-playing .timeline__played { transition: width 0.65s linear; }
+
+.timeline__range {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dim);
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .timeline { gap: 10px; padding: 0 12px; }
+  .timeline__range { display: none; }
+}
+
 /* --- floating node toolbar ------------------------------------------------ */
 .graph-toolbar {
   position: absolute;
@@ -223,10 +535,9 @@ button:disabled { opacity: 0.5; cursor: default; filter: none; }
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 13px;
-  max-width: 180px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  max-width: 280px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .graph-toolbar__group {
@@ -431,10 +742,12 @@ button:disabled { opacity: 0.5; cursor: default; filter: none; }
 .resize-handle--horizontal { left: 0; right: 0; height: 8px; cursor: row-resize; }
 .resize-handle--horizontal::after { left: 0; right: 0; height: 2px; }
 
-.resize-handle--sidebar { right: -4px; }
-.resize-handle--header { bottom: -4px; }
+/* Handles sit just inside their container's edge — negative offsets get clipped
+   by the sidebar/detail overflow, which makes them impossible to grab. */
+.resize-handle--sidebar { right: 0; }
+.resize-handle--header { bottom: 0; }
 .resize-handle--header::after { bottom: 3px; }
-.resize-handle--detail { left: -4px; }
+.resize-handle--detail { left: 0; }
 .resize-handle--detail::after { left: 3px; right: auto; }
 .resize-handle:hover::after { background: var(--accent); }
 
@@ -452,8 +765,9 @@ button:disabled { opacity: 0.5; cursor: default; filter: none; }
 /* Detail panel becomes a fixed overlay drawer instead of a grid column. */
 .app--compact {
   grid-template-areas:
-    "header  header"
-    "sidebar canvas";
+    "header   header"
+    "sidebar  canvas"
+    "timeline timeline";
 }
 
 .app-detail--drawer {

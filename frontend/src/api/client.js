@@ -15,6 +15,17 @@ export async function searchNodes(q) {
   return resp.json();
 }
 
+// Returns a ranked list of candidate entities: [{id, type, label, description, year}].
+export async function searchWikidata(q) {
+  try {
+    const resp = await fetch(`${BASE_URL}/api/search/wikidata?q=${encodeURIComponent(q)}`);
+    if (!resp.ok) return [];
+    return resp.json();
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchEnrichment(id) {
   try {
     const resp = await fetch(`${BASE_URL}/api/enrich/${encodeURIComponent(id)}`);
@@ -40,9 +51,22 @@ export async function fetchNodeImages(ids) {
   }
 }
 
-export async function expandNode(id) {
+export async function registerGraph(graph) {
   try {
-    const resp = await fetch(`${BASE_URL}/api/expand/${encodeURIComponent(id)}`);
+    await fetch(`${BASE_URL}/api/graph/register`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nodes: graph.nodes ?? [], edges: graph.edges ?? [] }),
+    });
+  } catch {
+    // best-effort: the view still works, discovered nodes just stay inert
+  }
+}
+
+export async function expandNode(id, limit) {
+  try {
+    const query = limit != null ? `?limit=${encodeURIComponent(limit)}` : "";
+    const resp = await fetch(`${BASE_URL}/api/expand/${encodeURIComponent(id)}${query}`);
     if (!resp.ok) return { nodes: [], edges: [] };
     return resp.json();
   } catch {

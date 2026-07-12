@@ -39,6 +39,10 @@ const CY_STYLE = [
     },
   },
   {
+    selector: "node.timehidden",
+    style: { display: "none" },
+  },
+  {
     selector: "node.selected",
     style: {
       "border-width": 3,
@@ -59,7 +63,7 @@ const CY_STYLE = [
       "target-arrow-shape": "triangle",
       "arrow-scale": 0.8,
       "curve-style": "bezier",
-      label: "data(type)",
+      label: "data(label)",
       "font-family": "JetBrains Mono, monospace",
       "font-size": "10px",
       color: "#8891a3",
@@ -69,6 +73,8 @@ const CY_STYLE = [
     },
   },
 ];
+
+const EMPTY_SET = new Set();
 
 const LAYOUT = {
   name: "cose",
@@ -90,10 +96,17 @@ function elementSignature(elements) {
     .join(",");
 }
 
-export function GraphCanvas({ elements, onNodeClick, selectedId, images = {} }) {
+export function GraphCanvas({
+  elements,
+  onNodeClick,
+  selectedId,
+  images = {},
+  hiddenIds = EMPTY_SET,
+}) {
   const containerRef = useRef(null);
   const cyRef = useRef(null);
   const signatureRef = useRef("");
+  const prevHiddenRef = useRef(EMPTY_SET);
   const onNodeClickRef = useRef(onNodeClick);
   onNodeClickRef.current = onNodeClick;
 
@@ -172,6 +185,33 @@ export function GraphCanvas({ elements, onNodeClick, selectedId, images = {} }) 
     if (cy.batch) cy.batch(apply);
     else apply();
   }, [images, elements]);
+
+  // Reveal/hide nodes for the timeline replay by toggling a class — no relayout,
+  // so revealed nodes keep their laid-out positions. Cytoscape hides edges whose
+  // endpoint is display:none automatically. Newly-revealed nodes fade in.
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy || !cy.nodes) return;
+    const apply = () => {
+      cy.nodes().forEach((node) => {
+        const id = node.id();
+        const nowHidden = hiddenIds.has(id);
+        const wasHidden = prevHiddenRef.current.has(id);
+        if (nowHidden) {
+          node.addClass("timehidden");
+        } else {
+          node.removeClass("timehidden");
+          if (wasHidden && node.animate) {
+            node.style("opacity", 0);
+            node.animate({ style: { opacity: 1 } }, { duration: 320 });
+          }
+        }
+      });
+    };
+    if (cy.batch) cy.batch(apply);
+    else apply();
+    prevHiddenRef.current = hiddenIds;
+  }, [hiddenIds, elements]);
 
   return (
     <div

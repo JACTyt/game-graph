@@ -6,20 +6,26 @@ import {
   fetchNodeImages,
   fetchSeed,
   naturalQuery,
-  searchNodes,
+  registerGraph,
+  searchWikidata,
 } from "./api/client.js";
 import { DetailPanel } from "./components/DetailPanel.jsx";
 import { FilterControl } from "./components/FilterControl.jsx";
 import { GraphCanvas } from "./components/GraphCanvas.jsx";
+import { GraphControls } from "./components/GraphControls.jsx";
 import { GraphToolbar } from "./components/GraphToolbar.jsx";
 import { QueryBar } from "./components/QueryBar.jsx";
 import { ResizeHandle } from "./components/ResizeHandle.jsx";
 import { SearchBar } from "./components/SearchBar.jsx";
+import { TimelineBar } from "./components/TimelineBar.jsx";
 import { NODE_TYPES } from "./constants.js";
+import { parseGraph, serializeGraph } from "./graph/io.js";
 import { mergeGraph } from "./graph/merge.js";
 import { removeNodes, subNodeIds } from "./graph/prune.js";
-import { toElements } from "./graph/style.js";
+import { nodeColor, toElements } from "./graph/style.js";
+import { deriveEffectiveYears, nodeYear, yearExtent } from "./graph/time.js";
 import { useMediaQuery } from "./hooks/useMediaQuery.js";
+import { useReplay } from "./hooks/useReplay.js";
 import { useResizable } from "./hooks/useResizable.js";
 
 export default function App() {
@@ -32,6 +38,11 @@ export default function App() {
   const [images, setImages] = useState({});
   const [expanding, setExpanding] = useState(false);
   const [actionNote, setActionNote] = useState("");
+  const [controlsNote, setControlsNote] = useState("");
+  const [filterFrom, setFilterFrom] = useState("");
+  const [filterTo, setFilterTo] = useState("");
+  const [timelineOn, setTimelineOn] = useState(true);
+  const [expandLimit, setExpandLimit] = useState(24);
 
   const compact = useMediaQuery("(max-width: 900px)");
   const sidebar = useResizable({ axis: "x", initial: 200, min: 140, max: 420 });
@@ -105,7 +116,7 @@ export default function App() {
   async function handleExpand(id) {
     setExpanding(true);
     setActionNote("");
-    const fragment = await expandNode(id);
+    const fragment = await expandNode(id, expandLimit);
     setExpanding(false);
     const added = fragment.edges?.length ?? 0;
     setActionNote(
@@ -132,23 +143,89 @@ export default function App() {
     setActionNote(`Removed ${ids.length} node${ids.length === 1 ? "" : "s"}.`);
   }
 
-  function resetGraph(next) {
+  function loadGraph(next, { clearFilters = false } = {}) {
     setSelectedId(null);
     setExpandedIds(new Set());
+    setImages({});
+    setActionNote("");
+    if (clearFilters) {
+      setFilterFrom("");
+      setFilterTo("");
+    }
     setGraph(next);
   }
 
-  async function handleSearch(query) {
-    resetGraph(await searchNodes(query));
+  // Search returns a ranked list of Wikidata candidates for the dropdown.
+  function handleSearch(query) {
+    return searchWikidata(query);
+  }
+
+  // Picking a candidate drops it on the canvas (merged), selects it, and
+  // registers it so it's immediately expandable/enrichable.
+  function handlePickCandidate(candidate) {
+    const existing = graph.nodes.find(
+      (n) => n.label.toLowerCase() === candidate.label.toLowerCase(),
+    );
+    if (existing) {
+      setSelectedId(existing.id);
+      setControlsNote(`"${candidate.label}" is already in the graph.`);
+      return;
+    }
+    const properties = { source: "Wikidata", wikidata: candidate.id.replace(/^wd:/, "") };
+    if (candidate.year) properties.year = candidate.year;
+    const fragment = {
+      nodes: [{ id: candidate.id, type: candidate.type, label: candidate.label, properties }],
+      edges: [],
+    };
+    setGraph((current) => mergeGraph(current, fragment));
+    setSelectedId(candidate.id);
+    registerGraph(fragment);
+    setControlsNote(`Added "${candidate.label}" — expand it to grow.`);
   }
 
   async function handleQuery(question) {
     const result = await naturalQuery(question);
     if (result.ok) {
-      resetGraph(result.graph);
+      loadGraph(result.graph);
       return { ok: true };
     }
     return { ok: false, message: result.message };
+  }
+
+  function handleNewGraph() {
+    if (graph.nodes.length && !window.confirm("Clear the current graph and start from scratch?")) {
+      return;
+    }
+    loadGraph({ nodes: [], edges: [] }, { clearFilters: true });
+    setControlsNote("Started a new graph.");
+  }
+
+  function handleExport() {
+    const blob = new Blob([serializeGraph(graph)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "gamegraph.json";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setControlsNote(`Exported ${graph.nodes.length} nodes.`);
+  }
+
+  function handleImportFile(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const next = parseGraph(String(reader.result));
+        loadGraph(next, { clearFilters: true });
+        registerGraph(next); // re-teach the backend so discovered nodes work again
+        setControlsNote(`Imported ${next.nodes.length} nodes.`);
+      } catch (err) {
+        setControlsNote(err.message ?? "Could not import that file.");
+      }
+    };
+    reader.readAsText(file);
   }
 
   function toggleType(type) {
@@ -188,17 +265,61 @@ export default function App() {
     [graph, selectedNode],
   );
 
+  // --- timeline replay ---
+  const effectiveYears = useMemo(() => deriveEffectiveYears(graph), [graph]);
+  const [dataMin, dataMax] = useMemo(() => yearExtent(effectiveYears), [effectiveYears]);
+
+  // The legend's year filter narrows the replay window to [replayMin, replayMax].
+  const [replayMin, replayMax] = useMemo(() => {
+    if (dataMin == null || dataMax == null) return [null, null];
+    const clamp = (v) => Math.min(dataMax, Math.max(dataMin, v));
+    const from = filterFrom !== "" && !Number.isNaN(Number(filterFrom)) ? Number(filterFrom) : null;
+    const to = filterTo !== "" && !Number.isNaN(Number(filterTo)) ? Number(filterTo) : null;
+    return [clamp(from ?? dataMin), clamp(to ?? dataMax)];
+  }, [dataMin, dataMax, filterFrom, filterTo]);
+
+  const replay = useReplay({ min: replayMin, max: replayMax });
+
+  const hiddenIds = useMemo(() => {
+    const hidden = new Set();
+    if (!timelineOn || replay.year == null || replayMax == null) return hidden;
+    for (const [id, year] of effectiveYears) {
+      if (year != null && year > replay.year) hidden.add(id);
+    }
+    return hidden;
+  }, [timelineOn, effectiveYears, replay.year, replayMax]);
+
+  function handleToggleTimeline(next) {
+    setTimelineOn(next);
+    if (!next) replay.pause();
+  }
+
+  const markers = useMemo(
+    () =>
+      graph.nodes
+        .map((n) => ({ id: n.id, label: n.label, year: nodeYear(n), color: nodeColor(n.type) }))
+        .filter(
+          (m) =>
+            m.year != null &&
+            (replayMin == null || m.year >= replayMin) &&
+            (replayMax == null || m.year <= replayMax),
+        ),
+    [graph, replayMin, replayMax],
+  );
+
+  const timelineHeight = dataMin != null ? 76 : 0;
+
   // On narrow screens the detail panel becomes a fixed overlay drawer instead
   // of a grid column, so it never crushes the graph.
   const detailWidth = selectedNode && !compact ? detail.size : 0;
   const gridStyle = compact
     ? {
         gridTemplateColumns: `${sidebar.size}px 1fr`,
-        gridTemplateRows: `${header.size}px 1fr`,
+        gridTemplateRows: `${header.size}px 1fr ${timelineHeight}px`,
       }
     : {
         gridTemplateColumns: `${sidebar.size}px 1fr ${detailWidth}px`,
-        gridTemplateRows: `${header.size}px 1fr`,
+        gridTemplateRows: `${header.size}px 1fr ${timelineHeight}px`,
       };
 
   return (
@@ -222,7 +343,7 @@ export default function App() {
           </span>
         </div>
         <div className="header-tools">
-          <SearchBar onSearch={handleSearch} />
+          <SearchBar onSearch={handleSearch} onPick={handlePickCandidate} />
           <QueryBar onSubmit={handleQuery} />
         </div>
         <ResizeHandle
@@ -235,8 +356,56 @@ export default function App() {
 
       <aside className="app-sidebar">
         <div className="sidebar-inner">
+          <GraphControls
+            onNew={handleNewGraph}
+            onImportFile={handleImportFile}
+            onExport={handleExport}
+          />
+          {controlsNote && <p className="controls-note">{controlsNote}</p>}
+
           <p className="eyebrow">Filter · Legend</p>
           <FilterControl types={NODE_TYPES} active={activeTypes} onToggle={toggleType} />
+
+          <div className="expand-limit">
+            <p className="eyebrow">Max per expand</p>
+            <select
+              className="limit-select"
+              value={expandLimit}
+              onChange={(e) => setExpandLimit(Number(e.target.value))}
+              aria-label="Maximum nodes per Wikidata expansion"
+            >
+              <option value={12}>12</option>
+              <option value={24}>24</option>
+              <option value={50}>50</option>
+              <option value={100}>100</option>
+              <option value={0}>All</option>
+            </select>
+          </div>
+
+          {dataMin != null && (
+            <div className="year-filter">
+              <p className="eyebrow">Timeline range</p>
+              <div className="year-filter__inputs">
+                <input
+                  type="number"
+                  className="year-input"
+                  value={filterFrom}
+                  placeholder={dataMin}
+                  onChange={(e) => setFilterFrom(e.target.value)}
+                  aria-label="Timeline start year"
+                />
+                <span className="year-filter__dash">–</span>
+                <input
+                  type="number"
+                  className="year-input"
+                  value={filterTo}
+                  placeholder={dataMax}
+                  onChange={(e) => setFilterTo(e.target.value)}
+                  aria-label="Timeline end year"
+                />
+              </div>
+            </div>
+          )}
         </div>
         <ResizeHandle
           orientation="vertical"
@@ -252,6 +421,7 @@ export default function App() {
           onNodeClick={handleNodeClick}
           selectedId={selectedId}
           images={images}
+          hiddenIds={hiddenIds}
         />
         {selectedNode && (
           <GraphToolbar
@@ -284,6 +454,22 @@ export default function App() {
             loading={enrichLoading}
           />
         </div>
+      )}
+
+      {dataMin != null && (
+        <TimelineBar
+          min={replayMin}
+          max={replayMax}
+          year={replay.year}
+          playing={replay.playing}
+          enabled={timelineOn}
+          onToggleEnabled={handleToggleTimeline}
+          onToggle={replay.toggle}
+          onRestart={replay.restart}
+          onScrub={replay.setYear}
+          markers={markers}
+          onSelectMarker={setSelectedId}
+        />
       )}
     </div>
   );

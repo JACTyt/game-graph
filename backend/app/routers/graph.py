@@ -28,3 +28,11 @@ def node(node_id: str, store: GraphStore = Depends(get_store)) -> Graph:
 @router.get("/search", response_model=Graph)
 def search(q: str, store: GraphStore = Depends(get_store)) -> Graph:
     return Graph(nodes=search_nodes(store, q))
+
+
+@router.post("/register")
+def register(graph: Graph, store: GraphStore = Depends(get_store)) -> dict:
+    """Teach the store about nodes/edges (e.g. from an imported file) so
+    discovered (wd:) nodes become enrichable and re-expandable again."""
+    store.add_discovered(graph.nodes, graph.edges)
+    return {"registered": len(graph.nodes)}

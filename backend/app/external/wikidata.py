@@ -8,6 +8,8 @@ Two steps:
 
 Never raises; any failure yields None / [] so the caller degrades gracefully.
 """
+import re
+
 import httpx
 
 API_URL = "https://www.wikidata.org/w/api.php"
@@ -21,6 +23,172 @@ def _headers(extra: dict | None = None) -> dict:
     if extra:
         headers.update(extra)
     return headers
+
+
+# Wikidata "instance of" (P31) → our node type, for typing free-text searches.
+_TYPE_FROM_P31 = {
+    "Q7889": "Game",         # video game
+    "Q210167": "Studio",     # video game developer
+    "Q1137109": "Publisher", # video game publisher
+    "Q1936685": "Engine",    # video game engine
+    "Q659563": "Genre",      # video game genre
+    "Q7058673": "Franchise", # video game series
+    "Q196600": "Franchise",  # media franchise
+    "Q5": "Developer",       # human
+    "Q4830453": "Studio",    # business
+    "Q891723": "Studio",     # public company
+    "Q783794": "Studio",     # company
+    "Q6881511": "Studio",    # enterprise
+}
+
+
+async def search_entities(query: str, limit: int = 7) -> list[dict]:
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT, headers=_headers()) as client:
+            resp = await client.get(
+                API_URL,
+                params={
+                    "action": "wbsearchentities",
+                    "search": query,
+                    "language": "en",
+                    "uselang": "en",
+                    "type": "item",
+                    "limit": str(limit),
+                    "format": "json",
+                },
+            )
+    except httpx.HTTPError:
+        return []
+    if resp.status_code != 200:
+        return []
+    return [
+        {"qid": hit["id"], "label": hit.get("label", hit["id"])}
+        for hit in resp.json().get("search", [])
+    ]
+
+
+async def _get_entities(qids: list[str]) -> dict:
+    if not qids:
+        return {}
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT, headers=_headers()) as client:
+            resp = await client.get(
+                API_URL,
+                params={
+                    "action": "wbgetentities",
+                    "ids": "|".join(qids),
+                    "props": "claims|labels|descriptions",
+                    "languages": "en|mul",
+                    "format": "json",
+                },
+            )
+    except httpx.HTTPError:
+        return {}
+    if resp.status_code != 200:
+        return {}
+    return resp.json().get("entities", {})
+
+
+def _claim_qids(entity: dict, prop: str) -> list[str]:
+    out = []
+    for claim in entity.get("claims", {}).get(prop, []):
+        value = claim.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if isinstance(value, dict) and value.get("id"):
+            out.append(value["id"])
+    return out
+
+
+def _entity_year(entity: dict) -> int | None:
+    for prop in ("P577", "P571"):
+        for claim in entity.get("claims", {}).get(prop, []):
+            time = (
+                claim.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("time")
+            )
+            match = re.match(r"[+-]?(\d{4})", time or "")
+            if match:
+                return int(match.group(1))
+    return None
+
+
+def _entity_label(entity: dict, fallback: str) -> str:
+    labels = entity.get("labels", {})
+    for lang in ("en", "mul"):
+        if lang in labels:
+            return labels[lang]["value"]
+    return fallback
+
+
+def _entity_description(entity: dict) -> str | None:
+    descriptions = entity.get("descriptions", {})
+    for lang in ("en", "mul"):
+        if lang in descriptions:
+            return descriptions[lang]["value"]
+    return None
+
+
+def _entity_type(entity: dict) -> str | None:
+    for p31 in _claim_qids(entity, "P31"):
+        our_type = _TYPE_FROM_P31.get(p31)
+        if our_type:
+            return our_type
+    return None
+
+
+async def cirrus_search_qids(query: str, limit: int = 10) -> list[str]:
+    """Wikidata full-text (CirrusSearch) — relevance-ranked, tolerant of variants."""
+    try:
+        async with httpx.AsyncClient(timeout=TIMEOUT, headers=_headers()) as client:
+            resp = await client.get(
+                API_URL,
+                params={
+                    "action": "query",
+                    "list": "search",
+                    "srsearch": query,
+                    "srlimit": str(limit),
+                    "srnamespace": "0",
+                    "format": "json",
+                },
+            )
+    except httpx.HTTPError:
+        return []
+    if resp.status_code != 200:
+        return []
+    hits = resp.json().get("query", {}).get("search", [])
+    return [h["title"] for h in hits if h.get("title", "").startswith("Q")]
+
+
+async def resolve_search_candidates(query: str, limit: int = 6) -> list[dict]:
+    """Ranked list of typed gaming entities for a free-text query. Combines
+    relevance full-text search with label/alias search for good recall."""
+    prefix = [c["qid"] for c in await search_entities(query)]  # precise label/alias
+    cirrus = await cirrus_search_qids(query)  # fuzzy recall / relevance
+
+    ordered = []
+    for qid in [*prefix, *cirrus]:
+        if qid not in ordered:
+            ordered.append(qid)
+    if not ordered:
+        return []
+
+    entities = await _get_entities(ordered)
+    out = []
+    for qid in ordered:
+        entity = entities.get(qid)
+        if not entity:
+            continue
+        our_type = _entity_type(entity)
+        if not our_type:
+            continue
+        out.append({
+            "qid": qid,
+            "type": our_type,
+            "label": _entity_label(entity, qid),
+            "description": _entity_description(entity),
+            "year": _entity_year(entity),
+        })
+        if len(out) >= limit:
+            break
+    return out
 
 
 async def resolve_qid(title: str, label: str) -> str | None:
@@ -107,10 +275,16 @@ def _build_query(qid: str, entries: list[tuple]) -> str:
     # "en,mul" fallback: many Wikidata labels now live under the multilingual
     # "mul" code. Without it the label service returns the QID for those
     # entities and they get dropped downstream (e.g. the main GTA games).
+    # P577 = publication date (games), P571 = inception (orgs); ?year drives the
+    # timeline replay. A higher LIMIT absorbs the extra rows a multi-date entity
+    # produces (deduped in fetch_related).
     return (
-        "SELECT ?tag ?other ?otherLabel WHERE { "
+        "SELECT ?tag ?other ?otherLabel ?year WHERE { "
         + " UNION ".join(branches)
-        + ' SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } } LIMIT 60'
+        + " OPTIONAL { ?other wdt:P577 ?pubDate. }"
+        + " OPTIONAL { ?other wdt:P571 ?incDate. }"
+        + " BIND(YEAR(COALESCE(?pubDate, ?incDate)) AS ?year)"
+        + ' SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul". } } LIMIT 200'
     )
 
 
@@ -126,9 +300,14 @@ async def fetch_related(qid: str, entries: list[tuple[str, str, bool]]) -> list[
         return []
     if resp.status_code != 200:
         return []
+    return _parse_related(resp.json().get("results", {}).get("bindings", []))
 
-    out = []
-    for binding in resp.json().get("results", {}).get("bindings", []):
+
+def _parse_related(bindings: list[dict]) -> list[dict]:
+    """Dedupe SPARQL rows by (tag, qid); a multi-date entity yields one row per
+    date, so keep the earliest year."""
+    seen: dict[tuple[str, str], dict] = {}
+    for binding in bindings:
         uri = binding.get("other", {}).get("value", "")
         qid_other = uri.rsplit("/", 1)[-1]
         label = binding.get("otherLabel", {}).get("value", "")
@@ -136,5 +315,15 @@ async def fetch_related(qid: str, entries: list[tuple[str, str, bool]]) -> list[
         # Skip entities with no English label (label service echoes the QID).
         if not qid_other.startswith("Q") or not label or label == qid_other:
             continue
-        out.append({"tag": tag, "qid": qid_other, "label": label})
-    return out
+
+        raw_year = binding.get("year", {}).get("value", "")
+        year = int(raw_year) if raw_year.lstrip("-").isdigit() else None
+
+        key = (tag, qid_other)
+        if key not in seen:
+            seen[key] = {"tag": tag, "qid": qid_other, "label": label, "year": year}
+        elif year is not None:
+            current = seen[key]["year"]
+            if current is None or year < current:
+                seen[key]["year"] = year
+    return list(seen.values())

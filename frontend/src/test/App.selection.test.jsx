@@ -17,7 +17,7 @@ vi.mock("../api/client.js", () => ({
     edges: [{ id: "e1", type: "DEVELOPED_BY", source: "game:doom", target: "studio:id-software" }],
   }),
   fetchNode: vi.fn().mockResolvedValue({ nodes: [], edges: [] }),
-  searchNodes: vi.fn().mockResolvedValue({ nodes: [], edges: [] }),
+  searchWikidata: vi.fn().mockResolvedValue([]),
   naturalQuery: vi.fn().mockResolvedValue({ ok: true, graph: { nodes: [], edges: [] } }),
   fetchEnrichment: vi
     .fn()
@@ -27,6 +27,7 @@ vi.mock("../api/client.js", () => ({
     nodes: [{ id: "wd:Q1", type: "Studio", label: "New Studio", properties: {} }],
     edges: [{ id: "e-new", type: "DEVELOPED_BY", source: "game:doom", target: "wd:Q1" }],
   }),
+  registerGraph: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock("cytoscape", () => ({

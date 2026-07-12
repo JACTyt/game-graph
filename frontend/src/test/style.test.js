@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nodeColor, toElements } from "../graph/style.js";
+import { edgeLabel, nodeColor, toElements } from "../graph/style.js";
 
 describe("nodeColor", () => {
   it("returns a distinct color per known type", () => {
@@ -40,10 +40,18 @@ describe("toElements", () => {
     expect(doom.data.size).toBeGreaterThan(engine.data.size);
   });
 
-  it("emits edge elements", () => {
+  it("emits edge elements with a readable label", () => {
     const els = toElements(graph);
     const edge = els.find((e) => e.data.id === "e1");
     expect(edge.data.source).toBe("game:doom");
     expect(edge.data.target).toBe("studio:id");
+    expect(edge.data.label).toBe("developed by");
+  });
+});
+
+describe("edgeLabel", () => {
+  it("lowercases and de-underscores the type", () => {
+    expect(edgeLabel("HAS_GENRE")).toBe("has genre");
+    expect(edgeLabel("IN_FRANCHISE")).toBe("in franchise");
   });
 });

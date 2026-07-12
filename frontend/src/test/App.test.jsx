@@ -8,11 +8,12 @@ vi.mock("../api/client.js", () => ({
     edges: [],
   }),
   fetchNode: vi.fn().mockResolvedValue({ nodes: [], edges: [] }),
-  searchNodes: vi.fn().mockResolvedValue({ nodes: [], edges: [] }),
+  searchWikidata: vi.fn().mockResolvedValue([]),
   naturalQuery: vi.fn().mockResolvedValue({ ok: true, graph: { nodes: [], edges: [] } }),
   fetchEnrichment: vi.fn().mockResolvedValue({ found: false }),
   fetchNodeImages: vi.fn().mockResolvedValue({}),
   expandNode: vi.fn().mockResolvedValue({ nodes: [], edges: [] }),
+  registerGraph: vi.fn().mockResolvedValue(undefined),
 }));
 
 // Mock cytoscape (jsdom has no canvas).

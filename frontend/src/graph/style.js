@@ -14,6 +14,11 @@ export function nodeColor(type) {
   return COLORS[type] ?? "#999999";
 }
 
+/** Human-readable edge label: "HAS_GENRE" -> "has genre". */
+export function edgeLabel(type) {
+  return (type ?? "").toLowerCase().replace(/_/g, " ");
+}
+
 export function toElements(graph) {
   const nodes = graph.nodes ?? [];
   const edges = graph.edges ?? [];
@@ -38,7 +43,13 @@ export function toElements(graph) {
   }));
 
   const edgeEls = edges.map((e) => ({
-    data: { id: e.id, source: e.source, target: e.target, type: e.type },
+    data: {
+      id: e.id,
+      source: e.source,
+      target: e.target,
+      type: e.type,
+      label: edgeLabel(e.type),
+    },
   }));
 
   return [...nodeEls, ...edgeEls];

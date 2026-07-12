@@ -9,8 +9,9 @@ from app.store import GraphStore, get_store
 
 router = APIRouter(prefix="/api/expand", tags=["expand"])
 
-_CACHE: dict[str, Graph] = {}
-_MAX_RESULTS = 24
+# Cached per (node_id, cap) since the cap changes how many games are returned.
+_CACHE: dict[tuple[str, int | None], Graph] = {}
+_MAX_RESULTS = 24  # default cap on games per expansion (client-overridable)
 
 # Wikidata class per node type, used to constrain discovered entities so a
 # reverse lookup (e.g. games in a franchise) returns real games rather than
@@ -30,11 +31,18 @@ EXPANSION_CONFIG: dict[str, list[tuple]] = {
         ("P136", True, "HAS_GENRE", "Genre", True),
         ("P179", True, "IN_FRANCHISE", "Franchise", True),
     ],
+    # Organizations often both develop and publish (Rockstar Games develops via
+    # sub-studios but publishes GTA), so pull both games-developed and
+    # games-published for Studio and Publisher alike.
     "Studio": [
         ("P178", False, "DEVELOPED_BY", "Game", False),
+        ("P123", False, "PUBLISHED_BY", "Game", False),
         ("P127", True, "ACQUIRED_BY", "Publisher", True),
     ],
-    "Publisher": [("P123", False, "PUBLISHED_BY", "Game", False)],
+    "Publisher": [
+        ("P123", False, "PUBLISHED_BY", "Game", False),
+        ("P178", False, "DEVELOPED_BY", "Game", False),
+    ],
     "Engine": [("P408", False, "USES_ENGINE", "Game", False)],
     "Genre": [("P136", False, "HAS_GENRE", "Game", False)],
     "Franchise": [("P179", False, "IN_FRANCHISE", "Game", False)],
@@ -46,23 +54,49 @@ def _norm(label: str) -> str:
     return re.sub(r"[^a-z0-9]", "", label.lower())
 
 
-def _existing_index(store: GraphStore) -> dict[tuple[str, str], str]:
-    """(type, normalized_label) -> existing node id, to dedupe discoveries."""
-    index = {}
+# A company can act as both developer and publisher (e.g. Rockstar Games), so
+# these types share one identity for dedup — a discovered Publisher reuses an
+# existing Studio of the same name rather than spawning a duplicate.
+_ORG_TYPES = {"Studio", "Publisher"}
+
+
+def _existing_index(store: GraphStore):
+    """Returns (typed_index, org_index):
+    typed_index[(type, norm)] -> id ; org_index[norm] -> id (Studio/Publisher)."""
+    typed = {}
+    org = {}
     for node_id, attrs in store.graph.nodes(data=True):
-        index[(attrs["type"], _norm(attrs["label"]))] = node_id
-    return index
+        node_type = attrs["type"]
+        norm = _norm(attrs["label"])
+        typed[(node_type, norm)] = node_id
+        if node_type in _ORG_TYPES:
+            org.setdefault(norm, node_id)
+    return typed, org
+
+
+def _match_existing(typed, org, other_type, label):
+    norm = _norm(label)
+    exact = typed.get((other_type, norm))
+    if exact:
+        return exact
+    if other_type in _ORG_TYPES:
+        return org.get(norm)  # same company under the other org role
+    return None
 
 
 @router.get("/{node_id}", response_model=Graph)
-async def expand(node_id: str, store: GraphStore = Depends(get_store)) -> Graph:
+async def expand(
+    node_id: str, limit: int = _MAX_RESULTS, store: GraphStore = Depends(get_store)
+) -> Graph:
     if not store.has(node_id):
         raise HTTPException(
             status_code=404,
             detail={"type": "not_found", "message": f"node {node_id} not found"},
         )
-    if node_id in _CACHE:
-        return _CACHE[node_id]
+    cap = limit if limit and limit > 0 else None  # limit<=0 means "no cap"
+    cache_key = (node_id, cap)
+    if cache_key in _CACHE:
+        return _CACHE[cache_key]
 
     node = store.node(node_id)
     entries = EXPANSION_CONFIG.get(node.type)
@@ -85,18 +119,30 @@ async def expand(node_id: str, store: GraphStore = Depends(get_store)) -> Graph:
     ]
     related = await fetch_related(qid, tagged)
 
-    index = _existing_index(store)
+    typed_index, org_index = _existing_index(store)
     fragment_nodes: dict[str, GraphNode] = {}
     edges: dict[str, GraphEdge] = {}
 
-    for item in related[:_MAX_RESULTS]:
+    def _entry_for(item):
         try:
-            entry = entries[int(item["tag"])]
+            return entries[int(item["tag"])]
         except (ValueError, IndexError):
+            return None
+
+    # Keep every non-game relation (e.g. acquired-by), and cap games to the
+    # most recent so recognizable titles survive an org's large catalogue.
+    games = [r for r in related if (e := _entry_for(r)) and e[3] == "Game"]
+    others = [r for r in related if (e := _entry_for(r)) and e[3] != "Game"]
+    games.sort(key=lambda r: (r.get("year") is not None, r.get("year") or 0), reverse=True)
+    selected = others + (games if cap is None else games[:cap])
+
+    for item in selected:
+        entry = _entry_for(item)
+        if entry is None:
             continue
         _prop, _subject, edge_type, other_type, node_is_source = entry
 
-        existing_id = index.get((other_type, _norm(item["label"])))
+        existing_id = _match_existing(typed_index, org_index, other_type, item["label"])
         if existing_id:
             other_id = existing_id
             if other_id != node_id and other_id not in fragment_nodes:
@@ -104,11 +150,14 @@ async def expand(node_id: str, store: GraphStore = Depends(get_store)) -> Graph:
         else:
             other_id = f"wd:{item['qid']}"
             if other_id not in fragment_nodes:
+                properties = {"source": "Wikidata", "wikidata": item["qid"]}
+                if item.get("year"):
+                    properties["year"] = item["year"]
                 fragment_nodes[other_id] = GraphNode(
                     id=other_id,
                     type=other_type,
                     label=item["label"],
-                    properties={"source": "Wikidata", "wikidata": item["qid"]},
+                    properties=properties,
                 )
 
         source, target = (node_id, other_id) if node_is_source else (other_id, node_id)
@@ -119,5 +168,5 @@ async def expand(node_id: str, store: GraphStore = Depends(get_store)) -> Graph:
     # Absorb the discoveries so they become first-class nodes: clicking one now
     # enriches, browses, and re-expands like any seed node.
     store.add_discovered(result.nodes, result.edges)
-    _CACHE[node_id] = result
+    _CACHE[cache_key] = result
     return result

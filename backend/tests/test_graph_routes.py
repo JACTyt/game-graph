@@ -56,3 +56,34 @@ def test_search_endpoint_matches_label():
 
     assert resp.status_code == 200
     assert resp.json()["nodes"][0]["id"] == "game:doom"
+
+
+def test_register_teaches_the_store_about_imported_nodes():
+    client = make_client()
+
+    # An imported discovered node the store has never seen.
+    payload = {
+        "nodes": [
+            {
+                "id": "wd:Q17452",
+                "type": "Game",
+                "label": "Grand Theft Auto V",
+                "properties": {"source": "Wikidata", "wikidata": "Q17452", "year": 2013},
+            }
+        ],
+        "edges": [
+            {
+                "id": "wd:Q17452->engine:idtech1:USES_ENGINE",
+                "type": "USES_ENGINE",
+                "source": "wd:Q17452",
+                "target": "engine:idtech1",
+            }
+        ],
+    }
+    resp = client.post("/api/graph/register", json=payload)
+    assert resp.status_code == 200
+    assert resp.json()["registered"] == 1
+
+    # Now the backend knows it — it's browsable as a real node.
+    node_resp = client.get("/api/graph/node/wd:Q17452")
+    assert node_resp.status_code == 200
